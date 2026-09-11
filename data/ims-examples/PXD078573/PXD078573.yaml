@@ -9,4 +9,4 @@ files:
   unpack: zip
 convert:
   input: auto   # single timsTOF .d in the zip (native TDF reader)
-  flags: --zstd-level 12   # TDF: archive layout + ims-compact + per-scan tof-delta (all default) at max practical zstd
+  flags: ''   # timsTOF TDF: the converter's own defaults since 0.12.1 — ims-compact, CHUNKED layout, zstd 22
