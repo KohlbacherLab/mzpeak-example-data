@@ -116,7 +116,6 @@ DATASETS = {
     "bruker-impact-ii-qtof": "MetaboLights MTBLS12824 · Bruker impact II UHR-QTOF.",
     "bruker-microtof-q2": "MetaboLights MTBLS520 · Bruker micrOTOF-Q II ESI-QTOF (bryophyte seasonal metabolomics; Peters et al. 2018).",
     "bruker-timstof-pro": "MassIVE MSV000101607 · Bruker timsTOF Pro — PASEF / TIMS ion mobility.",
-    "sciex-qtrap-6500": "PRIDE PXD066465 · SCIEX QTRAP 6500 — scout-triggered MRM (host-cell proteins).",
     "sciex-tripletof-6600": "Zenodo 17416537 · SCIEX TripleTOF 6600 — DIA / SWATH.",
     "sciex-zenotof-7600": "MassIVE MSV000095995 · SCIEX ZenoTOF 7600 — EAD / Zeno top-down (Searfoss et al. 2025).",
     "shimadzu-lcms-9030-qtof": "MetaboLights MTBLS13204 · Shimadzu LCMS-9030 Q-TOF (seaweed metabolomics).",

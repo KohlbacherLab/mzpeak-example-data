@@ -4,6 +4,47 @@ Datasets that were removed from the corpus, with the reason. Removing a dataset 
 descriptor is deleted from `data/<tile>/<id>/`, its data is purged from `s3://v09/<tile>/<id>/`,
 and it is dropped from the tile on the next `build-corpus-site.sh` rebuild.
 
+## general-ms/sciex-qtrap-6500 — 117 injections in one `.wiff`, one of them unreadable (removed 2026-09-11)
+
+**Reason: no lane can convert it, and the one sample we published cannot be addressed safely.**
+`En_PPY.wiff` (MetaboLights MTBLS14853) holds **117 injections** in a single container —
+phenylpyruvic-acid standards at several concentrations, blanks and a dilution series. An mzPeak
+archive is one run, so a conversion has to pick one, and both lanes refuse:
+
+* the **native SCIEX lane** refuses by design: 116 of 116 experiments are MRM/SIM dwells and none are
+  scans, so it would store each dwell as a one-point spectrum with its transition discarded — the
+  msconvert lane writes proper SRM chromatograms instead;
+* the **msconvert lane** then trips the multi-run guard. ProteoWizard writes 116 of the 117 runs and
+  reports `[Reader_ABI::read] Error opening run 58`, renumbering the survivors 0–115. `--sample N`
+  then no longer names the Nth injection in the file. The sample we published,
+  `3-phenylpyruvic acid_10NG_10ul`, is the **117th** run but only the **116th** ProteoWizard can
+  open, so the numbering is off by exactly one on the sample that matters.
+
+The published archive (113 KB, one sample, built by mzpeak-convert **0.11.5** through pwiz
+3.0.26175) could therefore never be rebuilt: every corpus run since reported it stale and undelivered
+(200 of 201 current under v0.12.0). Rather than keep one archive a release behind the other 200, the
+dataset is retired. **No further sample of the file was ever published** (owner, 2026-09-11).
+
+SCIEX remains covered in `general-ms` by `sciex-tripletof-6600` (DIA/SWATH) and `sciex-zenotof-7600`
+(EAD / Zeno top-down), and in `tof-grid-examples` by four more SCIEX acquisitions.
+
+To restore it, re-download the two files named in the descriptor and convert the one sample — which
+needs a converter that can select a run by NAME, or by index among the runs ProteoWizard can open:
+
+```yaml
+id: sciex-qtrap-6500
+tile: general-ms
+title: SCIEX QTRAP 6500
+description: MetaboLights MTBLS14853 · SCIEX QTRAP 6500 — native vendor `.wiff`.
+files:
+- url: https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14853/FILES/RAW_FILES/En_PPY.wiff
+  path: En_PPY.wiff
+  bytes: 28483584
+- url: https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14853/FILES/RAW_FILES/En_PPY.wiff.scan
+  path: En_PPY.wiff.scan
+  bytes: 2475148
+```
+
 ## sdrf-examples/*/mzml — orphaned SDRF demonstrator archives (removed 2026-07-28)
 
 **Reason: no source, unreadable format.** Twelve `.mzpeak` files (~4.8 GB) under
@@ -172,7 +213,7 @@ acquisition was counted twice in the corpus statistics and the compression figur
 
 The TOF-Grid copy is kept: that tile exists for the integer flight-time grid, and this run is its
 ZenoTOF reference where the native SCIEX reader recovers the uniform-*m/z* lattice. SCIEX remains
-covered in general-ms by `sciex-qtrap-6500` and `sciex-tripletof-6600`.
+covered in general-ms by `sciex-tripletof-6600` and `sciex-zenotof-7600`.
 
 ## general-ms/agilent-6560-dtims-imqtof — duplicate id, same run as the ims copy (removed 2026-08-12)
 
