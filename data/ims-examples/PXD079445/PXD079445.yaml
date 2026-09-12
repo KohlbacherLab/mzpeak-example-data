@@ -6,3 +6,5 @@ files:
 - url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD079445/240617_SAR186_A1_EVs.raw
   path: 240617_SAR186_A1_EVs.raw
   bytes: 1370476595
+# mzML size from convert.input (mzpeak-convert --to mzml); file NOT stored on S3.
+mzml_bytes: 1698396059

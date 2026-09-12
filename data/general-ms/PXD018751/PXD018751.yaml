@@ -6,3 +6,5 @@ files:
 - url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/08/PXD018751/XinjiangecotyperootRAW.zip
   path: XinjiangecotyperootRAW.zip
   bytes: 415758927
+# mzML size from convert.input (mzpeak-convert --to mzml); file NOT stored on S3.
+mzml_bytes: 15752581

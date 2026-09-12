@@ -6,3 +6,5 @@ files:
 - url: https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile?forceDownload=true&file=f.MSV000096674/raw/Astral_TMT/2_StandardFourCell/Eclipse_TMT_12frac/ec04479_qy_4cell_SanJose_A1.raw
   path: ec04479_qy_4cell_SanJose_A1.raw
   bytes: 236612224
+# mzML size from convert.input (mzpeak-convert --to mzml); file NOT stored on S3.
+mzml_bytes: 354760610

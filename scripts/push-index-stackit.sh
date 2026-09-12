@@ -44,6 +44,7 @@ python3 scripts/make-s3-index.py "$OUT" < out/v09-listing.json
 #     non-fatal if absent — the pages just won't have an <img> to show).
 say "rendering per-category ratio plots -> $OUT/*.png"
 python3 scripts/make-ratio-plots.py "$OUT" || say "WARN ratio plots skipped (matplotlib unavailable?)"
+python3 scripts/make-corpus-ratio.py "$OUT" || say "WARN corpus-ratios plot skipped (matplotlib unavailable?)"
 
 if [ "$DRYRUN" = "1" ]; then
   say "DRYRUN — generated locally, NOT uploading:"; ls -1 "$OUT"; exit 0

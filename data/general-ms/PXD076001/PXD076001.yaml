@@ -6,3 +6,5 @@ files:
 - url: http://download.iprox.org/IPX0016302000/IPX0016302002/Astral-3_24_FPEP250646839-1A.raw
   path: Astral-3_24_FPEP250646839-1A.raw
   bytes: 2674608291
+# mzML size from convert.input (mzpeak-convert --to mzml); file NOT stored on S3.
+mzml_bytes: 3282700031

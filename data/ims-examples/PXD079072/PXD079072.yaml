@@ -6,3 +6,5 @@ files:
 - url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/05/PXD079072/Xinyi3.raw
   path: Xinyi3.raw
   bytes: 1274361062
+# mzML size from convert.input (mzpeak-convert --to mzml); file NOT stored on S3.
+mzml_bytes: 3177524541

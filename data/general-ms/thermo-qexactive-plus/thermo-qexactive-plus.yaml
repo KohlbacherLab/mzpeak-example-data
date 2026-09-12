@@ -8,3 +8,7 @@ files:
   bytes: 126838749
 convert:
   input: NEG_Hg22CP_GPSC_1.raw   # start from vendor RAW (Thermo native reader; needs .NET/box)
+# Size of the mzML produced from convert.input (mzpeak-convert 0.12.0 --to mzml). The mzML file is
+# NOT stored on S3 (it inflates past the raw); only the size is recorded, for the mzPeak-vs-mzML
+# comparison. (Re)generate with scripts/measure-mzml.sh.
+mzml_bytes: 346164045

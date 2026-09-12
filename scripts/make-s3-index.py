@@ -238,7 +238,10 @@ def _kind(rel):
     if low.endswith(".ibd"):
         return "ibd"
     if (low.endswith(_VENDOR_RAW_EXT) or _VENDOR_RAW_ZIP_RE.search(low)
-            or any(seg.endswith((".d", ".raw")) for seg in low.split("/")[:-1])):
+            or any(seg.endswith((".d", ".raw")) for seg in low.split("/")[:-1])
+            or low.endswith(".zip")):     # a bare .zip in a data tile is a zipped vendor raw archive
+                                          # (e.g. TimsTOF_..._Dilution.zip, XinjiangecotyperootRAW.zip) — the
+                                          # corpus stores raw zipped; every published-tile .zip is vendor raw
         return "vraw"
     if low.endswith(_META_EXT):
         return "meta"
@@ -247,19 +250,36 @@ def _kind(rel):
     return "other"
 
 
-def size_tiers(files, imaging):
+def size_tiers(files, imaging, scope="unit"):
     """Return (raw_b, mzml_b, mzpeak_b) under the Raw / mzML(imzML) / mzPeak tier definitions.
 
-    Non-imaging:  Raw  = vendor RAW (.raw/.d/.wiff …) + optical images
-                  mzML = the .mzML file + optical images
-    Imaging:      Raw  = .ibd raw spectral binary + optical images
-                  mzML = .imzML XML + .ibd + optical images   ('imzML + raw images')
-    mzPeak = the .mzpeak.  Images are counted in BOTH Raw and the mzML tier; for imaging the .ibd is
-    shared too (imzML keeps its binary external, so the tier difference is just the XML overhead — unlike
-    mzML, which re-encodes the vendor binary as base64 XML)."""
+    scope="unit" (default, for the RATIO PLOTS): scope to the CONVERSION INPUT UNIT only — the file(s)
+    named by `convert.input` that actually became the mzPeak, NOT everything under the dataset's S3
+    prefix. mzpeak-convert writes `<stem>.mzpeak` where `stem = splitext(convert.input)`, so the unit
+    is the objects sharing that stem: the file, its vendor sidecars (`X.wiff`+`X.wiff.scan`+`X.wiff2`),
+    the `X.d/…` bundle, or `X.imzML`+`X.ibd`. This keeps the ratio like-for-like — a dataset that
+    publishes a full multi-file study alongside one converted fraction (SDRF) is scored on the fraction,
+    and an mzML-sourced dataset with no vendor raw for that unit correctly reports raw_b = 0.
+
+    scope="all" (for the CARD-HEADER DISPLAY): sum every object under the prefix by kind, so the card
+    reports the real sizes actually stored for the dataset — including a full raw deposit whose archive
+    name differs from the converted run (e.g. PXD059079's `TimsTOF_..._Dilution.zip`), which the unit
+    scope would otherwise omit and show as `raw n.a.`.
+
+    Non-imaging:  Raw = vendor RAW (.raw/.d/.wiff/.zip …) + optical images ;  mzML = the .mzML + images
+    Imaging:      Raw = .ibd (+ images) ;  mzML = .imzML + .ibd (+ images)  ('imzML + raw images')"""
     b = {"mzpeak": 0, "image": 0, "imzml": 0, "mzml": 0, "ibd": 0, "vraw": 0, "meta": 0, "other": 0}
-    for rel, _key, s in files:
-        b[_kind(rel)] += s
+    if scope == "all":
+        for rel, _key, s in files:
+            b[_kind(rel)] += s
+    else:
+        stems = [rel[:-len(".mzpeak")] for rel, _key, _s in files if rel.lower().endswith(".mzpeak")]
+        for rel, _key, s in files:
+            for st in stems:                          # a bucket object counts only if it belongs to a unit
+                if rel == st + ".mzpeak":
+                    b["mzpeak"] += s; break
+                if rel.startswith(st) and len(rel) > len(st) and rel[len(st)] in "./":
+                    b[_kind(rel)] += s; break
     if imaging:
         raw = b["ibd"] + b["image"]
         mzml = b["imzml"] + b["ibd"] + b["image"]
@@ -275,9 +295,37 @@ def input_size(files, imaging):
     return raw if raw > 0 else mzml
 
 
-def head_sizes(files, imaging):
-    """Accordion-header string: 'raw R, mzML M, mzPeak P (P/R%/P/M%)' with n.a. fallbacks."""
-    raw, mzml, mzp = size_tiers(files, imaging)
+_DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+_MZML_BYTES_CACHE = {}
+def desc_mzml(group):
+    """Stored converted-mzML size (bytes) from the descriptor's `mzml_bytes` key. mzML files are NOT
+    kept on S3 (they inflate past the raw); only the size is recorded, next to the raw files in the
+    dataset .yaml, so the mzPeak-vs-mzML comparison can be shown without storing the mzML. 0 if absent."""
+    if group in _MZML_BYTES_CACHE:
+        return _MZML_BYTES_CACHE[group]
+    val = 0
+    parts = group.split("/", 1)
+    if len(parts) == 2:
+        try:
+            import yaml
+            for y in glob.glob(os.path.join(_DATA_DIR, parts[0], parts[1], "*.y*ml")):
+                d = yaml.safe_load(open(y)) or {}
+                if isinstance(d.get("mzml_bytes"), (int, float)) and d["mzml_bytes"] > 0:
+                    val = int(d["mzml_bytes"]); break
+        except Exception:                                                # noqa: BLE001
+            val = 0
+    _MZML_BYTES_CACHE[group] = val
+    return val
+
+
+def head_sizes(files, imaging, mzml_override=0):
+    """Accordion-header string: 'raw R, mzML M, mzPeak P (P/R%/P/M%)' with n.a. fallbacks.
+    Uses scope="all" so the card reports the real sizes stored for the dataset (the plots use the
+    unit scope; here we inventory what's actually on the bucket). `mzml_override` supplies the stored
+    converted-mzML size when no mzML file is on the bucket."""
+    raw, mzml, mzp = size_tiers(files, imaging, scope="all")
+    if mzml == 0 and mzml_override:
+        mzml = mzml_override
     if raw == 0 and mzml == 0 and mzp == 0:
         return ""                      # metadata-only dataset (e.g. SDRF/ISA tsv) — no size line
     raw_s = f"raw {hs(raw)}" if raw > 0 else "Raw n.a."
@@ -348,16 +396,20 @@ def stats(prefix):
 
 
 def qualifying(prefix):
-    """Datasets in a category whose original input exceeds PLOT_MIN_MB (and that produced a mzPeak).
+    """Datasets in a category with a VENDOR-RAW baseline over PLOT_MIN_MB (and a mzPeak). Gates the
+    per-category ratio figure, so it must match make-ratio-plots (RAW-relative: needs raw_b > 0).
+    Datasets with no vendor raw for the converted unit (mzML-sourced, e.g. SDRF) are excluded here —
+    they can't be drawn as a % of RAW — so the subpage shows no ratio figure instead of a broken img.
     Returns [(dataset, raw_b, mzml_b, mzpeak_b, input_b)] — the rows that get plotted."""
     imaging = meta_for(prefix).get("imaging", False)
     out = []
     for g, files in subsets[prefix].items():
         ds = g.split("/", 1)[1] if "/" in g else g
         raw, mzml, mzp = size_tiers(files, imaging)
-        inp = raw if raw > 0 else mzml
-        if inp > PLOT_MIN_MB * 1024 * 1024 and mzp > 0:
-            out.append((ds, raw, mzml, mzp, inp))
+        if mzml == 0:
+            mzml = desc_mzml(g)                       # stored converted-mzML size (file not on S3)
+        if raw > PLOT_MIN_MB * 1024 * 1024 and mzp > 0:
+            out.append((ds, raw, mzml, mzp, raw))
     return out
 
 
@@ -592,7 +644,7 @@ def render_files(groups, imaging):
         ds = g.split("/", 1)[1] if "/" in g else g
         desc = DATASETS.get(ds, "")
         deschtml = f'<span class="dsdesc">{desc}</span>' if desc else ""
-        hsz = head_sizes(files, imaging)
+        hsz = head_sizes(files, imaging, desc_mzml(g))
         sizes_html = f'<br><span class="sizes">{html.escape(hsz)}</span>' if hsz else ""
         rows.append(f'<details><summary><span class="dsname"><span class="ds">{html.escape(ds)}</span>{deschtml}</span>'
                     f'<span class="meta">{len(files)} files{sizes_html}</span></summary><ul class="files">')
@@ -742,6 +794,8 @@ with open(os.path.join(outdir, "ratios.tsv"), "w") as f:
             files = sorted(subsets[p][g])
             ds = g.split("/", 1)[1] if "/" in g else g
             raw, mzml, mzp = size_tiers(files, m["imaging"])
+            if mzml == 0:
+                mzml = desc_mzml(g)                   # stored converted-mzML size (file not on S3)
             inp = raw if raw > 0 else mzml
             f.write(f"{m['slug']}\t{m['title']}\t{ds}\t{raw}\t{mzml}\t{mzp}\t{inp}\n")
 

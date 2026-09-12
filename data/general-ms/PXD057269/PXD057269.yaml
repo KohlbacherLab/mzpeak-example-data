@@ -6,3 +6,5 @@ files:
 - url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/02/PXD057269/LD401_001fmol_r1.raw
   path: LD401_001fmol_r1.raw
   bytes: 117436064
+# mzML size from convert.input (mzpeak-convert --to mzml); file NOT stored on S3.
+mzml_bytes: 50032512
