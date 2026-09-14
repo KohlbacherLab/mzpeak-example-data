@@ -16,11 +16,11 @@ import sys, os, csv
 CLAMP = 130.0
 PLOT_MIN_B = 50 * 1024 * 1024
 MODE_MISMATCH = {"bruker-timstof-pro", "sciex-zenotof-7600"}   # keep in sync with make-ratio-plots.py
-TITLE = {"general-ms": "General MS", "imaging": "Imaging (MSI)", "ims": "Ion mobility",
-         "tof-grid": "TOF grid", "sdrf": "Study-design (SDRF)"}
-ACCENT = {"general-ms": "#1558d6", "imaging": "#1a7f37", "ims": "#0a7ea4",
-          "tof-grid": "#bc4c00", "sdrf": "#8250df"}
-ORDER = ["general-ms", "imaging", "ims", "tof-grid", "sdrf"]   # fallback order; actual order is by mean
+TITLE = {"general-ms": "General MS", "imaging": "Imaging (MSI)", "tof-ims": "TOF/IMS",
+         "sdrf": "Study-design (SDRF)"}
+ACCENT = {"general-ms": "#1558d6", "imaging": "#1a7f37", "tof-ims": "#0a7ea4",
+          "sdrf": "#8250df"}
+ORDER = ["general-ms", "imaging", "tof-ims", "sdrf"]   # fallback order; actual order is by mean
 
 
 def main(outdir):

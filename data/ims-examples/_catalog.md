@@ -1,15 +1,15 @@
 ---
-slug: ims
-title: Ion Mobility (IMS)
+slug: tof-ims
+title: TOF/IMS
 icon: 🌀
 accent: #0e7490
 imaging: false
 order: 2
 ---
 
-Ion-mobility mass spectrometry — datasets carrying a mobility dimension (drift-tube DTIMS, trapped-ion TIMS/PASEF, traveling-wave TWIMS), converted to mzPeak with the mobility axis preserved per spectrum/peak.
+Data with gridded representation of TOF and/or IMS data.
 
-<b>Provenance.</b> Openly published ion-mobility runs spanning the major IMS technologies — Agilent 6560 drift-tube (DTIMS), Bruker timsTOF trapped-ion mobility (PASEF), and additional PRIDE deposits. Each dataset names its accession and source.
+<b>Provenance.</b> Two families share this grid structure. <b>Ion mobility</b> — openly published runs across the major IMS technologies: Agilent 6560 drift-tube (DTIMS), Bruker timsTOF trapped-ion mobility (PASEF), and further PRIDE deposits, converted to mzPeak with the mobility axis preserved per spectrum/peak. <b>SCIEX TOF grid-profile</b> — TripleTOF / ZenoTOF runs (SWATH/DIA and MRM-HR) read with the native SCIEX reader, which recovers each run's flight-time grid from the vendor calibration, from PRIDE (PXD071869 · PXD011326) and MassIVE (MSV000090684 · MSV000093587 · MSV000095995). Each dataset names its accession and source.
 
 ## datasets
 

@@ -194,6 +194,11 @@ HIDE_PREFIXES = {"demo"}                    # legacy duplicate — fully dropped
 # direct link to that subpage. The ProteoWizard regression corpus is a vendor-coverage net, not a
 # curated showcase, so it's unlisted-but-downloadable rather than featured.
 UNLISTED = {"pwiz-examples"}
+# MERGE_INTO: fold a bucket prefix's datasets into ANOTHER category for display, without moving any
+# object (S3 keys, URLs, viewer links stay put). The source prefix keeps its own `_catalog.md` (so its
+# per-dataset descriptions still load and it stays a VALID_TILE) but no longer renders as its own card /
+# subpage / plot — its datasets appear under the target category instead.
+MERGE_INTO = {"tof-grid-examples": "ims-examples"}   # tof-grid + ims -> one "TOF/IMS" category
 # Loose test artifacts / per-dir READMEs that surfaced as fake one-file "datasets" — not examples.
 SKIP_GROUP_NAMES = {"README.md", "small.mzpeak", "small.chunked.mzpeak", "small.numpress.mzpeak", "has_uv.mzpeak"}
 SELF_SUFFIX = (".html", ".png", ".tsv", ".sh")   # generated site assets at bucket root (index/subpages, ratio plots, ratios.tsv, download helpers like pwiz-tests-download.sh) — not example data, never listed
@@ -343,7 +348,7 @@ for k, s in objs:
     name = parts[1] if len(parts) > 1 else parts[0]
     if name in SKIP_GROUP_NAMES:           # drop loose test artifacts / per-dir READMEs
         continue
-    subsets[top][group].append((rel, k, s))
+    subsets[MERGE_INTO.get(top, top)][group].append((rel, k, s))   # fold merged prefixes into one category
 
 
 # List only what each dataset converted — corpus_lib.unit_keep, the rule `sync-s3.sh --prune` deletes the
