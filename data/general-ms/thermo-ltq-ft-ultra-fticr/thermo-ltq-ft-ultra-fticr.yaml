@@ -10,3 +10,6 @@ files:
   bytes: 231884992
 convert:
   input: mtab_BIOS_CRAM1620_1_072617_34.RAW   # start from vendor RAW (Thermo native reader; needs .NET/box)
+raw_bytes: 231884992
+# mzml_bytes: size of the mtab_BIOS_CRAM1620_1_072617_34.mzML published beside the raw (recorded 2026-09-14; not the conversion input, so no longer listed)
+mzml_bytes: 31641068

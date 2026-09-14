@@ -6,7 +6,13 @@ files:
 - url: https://zenodo.org/api/records/10084132/files/imzML_LTP.zip/content
   path: imzML_LTP.zip
   unpack: zip
+# Known issue in the deposit: the Zenodo imzML declares an .ibd SHA-1 (IMS:1000091) of
+# 173bdf1701ab791b462fdfcbfd2f4ad6c5b26168, but its .ibd hashes to 0cba4527f647046b56057c9ceaa0d3326802573a.
+# The .ibd itself is correct (a fresh download is byte-identical, UUID 686ec248523749d8a17590dde78ab130 matches,
+# all 8,332 arrays fit). The bucket's imzML carries the corrected value (fixed 2026-06-06); convert the original
+# with --ignore-incorrect-checksum, or apply the same one-line IMS:1000091 fix.
 convert:
   # embed the optical image of the chilli sample (name doesn't match the auto-discovery pattern).
   # --image resolves relative to cwd (repo root when run via update.sh / convert-dataset.py).
   flags: --image data/imzml-examples/zenodo-LTP/imzML_LTP/CHJ2.png
+unit: "imzML_LTP/ltpmsi-chilli.imzML"

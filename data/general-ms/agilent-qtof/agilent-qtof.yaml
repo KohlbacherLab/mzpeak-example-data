@@ -10,3 +10,4 @@ files:
 convert:
   input: 240319-LL-LeeMaire_c18-isoflavone-pos-S25.d   # start from vendor RAW; Agilent .d via msconvert (box)
   flags: --via-msconvert --tof-grid auto --zstd-level 12   # compactify the integer flight-time grid msconvert discards (f64 m/z -> tof_index + {c0,c1})
+raw_bytes: 253307417

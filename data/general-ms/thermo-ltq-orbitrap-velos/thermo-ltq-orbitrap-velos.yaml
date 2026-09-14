@@ -10,3 +10,6 @@ files:
   bytes: 220475548
 convert:
   input: TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01.raw   # start from vendor RAW (Thermo native reader; needs .NET/box)
+raw_bytes: 220475548
+# mzml_bytes: size of the TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML published beside the raw (recorded 2026-09-14; not the conversion input, so no longer listed)
+mzml_bytes: 450032788

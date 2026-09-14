@@ -11,3 +11,5 @@ files:
 convert:
   input: auto
   flags: --zstd-level 12   # native SCIEX (Clearcore2) — 2.5x faster + 29% smaller than --via-msconvert (no 66 GB mzML)
+raw_bytes: 3463135932
+unit: "241213_Ozaki_Brain_1_SWATH.wiff"

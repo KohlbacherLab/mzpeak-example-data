@@ -8,3 +8,5 @@ files:
   bytes: 117436064
 # mzML size from convert.input (mzpeak-convert --to mzml); file NOT stored on S3.
 mzml_bytes: 50032512
+raw_bytes: 117436064
+unit: "LD401_001fmol_r1.raw"

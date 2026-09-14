@@ -1,7 +1,7 @@
 id: PXD079300
 tile: ims-examples
 title: 'timsTOF Pro · seminal-plasma extracellular vesicles'
-description: 'Bruker <b>timsTOF Pro</b> (TIMS/PASEF) — DIA and DDA proteomics of boar (<i>Sus scrofa domesticus</i>) seminal-plasma <b>extracellular vesicles</b>. 2.6 GB raw → 2.7 GB mzPeak. PRIDE PXD079300.'
+description: 'Bruker <b>timsTOF Pro</b> (TIMS/PASEF) — DIA and DDA proteomics of boar (<i>Sus scrofa domesticus</i>) seminal-plasma <b>extracellular vesicles</b>. PRIDE PXD079300.'
 files:
 - url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD079300/25NP03340023_RD8_1_27806.d.zip
   path: 25NP03340023_RD8_1_27806.d.zip
@@ -10,3 +10,5 @@ files:
 convert:
   input: auto   # single timsTOF .d in the zip (native TDF reader)
   flags: ''   # timsTOF TDF: the converter's own defaults since 0.12.1 — ims-compact, CHUNKED layout, zstd 22
+raw_bytes: 2736583582
+unit: "25NP03340023_RD8_1_27806.d"

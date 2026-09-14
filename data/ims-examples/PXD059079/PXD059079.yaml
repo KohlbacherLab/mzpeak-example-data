@@ -1,7 +1,7 @@
 id: PXD059079
 tile: ims-examples
 title: 'timsTOF HT + FAIMS-Ascend · single-cell DIA'
-description: 'Bruker <b>timsTOF HT</b> (TIMS/PASEF) with a companion Orbitrap Ascend <b>FAIMS</b> run — <b>single-cell</b> DIA proteomics of drug-resistant prostate-cancer cells (<i>Homo sapiens</i>). 19.7 GB of deposited raw; one representative timsTOF run of 27 is published as mzPeak. PRIDE PXD059079.'
+description: 'Bruker <b>timsTOF HT</b> (TIMS/PASEF) with a companion Orbitrap Ascend <b>FAIMS</b> run — <b>single-cell</b> DIA proteomics of drug-resistant prostate-cancer cells (<i>Homo sapiens</i>). One representative timsTOF run of the 27 in the 19.7 GB deposit is published, with its vendor <code>.d</code>. PRIDE PXD059079.'
 files:
 - url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/03/PXD059079/TimsTOF_HT_NCI7_Dilution.zip
   path: TimsTOF_HT_NCI7_Dilution.zip
@@ -9,3 +9,5 @@ files:
 - url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/03/PXD059079/FAIMS_Ascend_DIA_NCI7_Dilution.zip
   path: FAIMS_Ascend_DIA_NCI7_Dilution.zip
   bytes: 1537303300
+raw_bytes: 143728311
+unit: "20230830_100SPD_NCI7_0p12ng_HS_01_S1-B1_1_2485.d"

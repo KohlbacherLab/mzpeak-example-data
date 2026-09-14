@@ -10,3 +10,4 @@ files:
 convert:
   input: FM_1-1_01_20254.d   # start from vendor RAW; Bruker .d (BAF) via msconvert (box)
   flags: --via-msconvert
+raw_bytes: 799394067

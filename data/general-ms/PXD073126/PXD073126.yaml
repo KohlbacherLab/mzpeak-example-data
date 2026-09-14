@@ -11,3 +11,5 @@ files:
 convert:
   input: auto
   flags: --via-msconvert --tof-grid auto --zstd-level 12
+raw_bytes: 2021774121
+unit: "250501_ZMM_KMI_sFtsk_2.raw"

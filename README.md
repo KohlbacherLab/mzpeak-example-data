@@ -20,12 +20,14 @@ pip install pyyaml                       # the only dependency of the YAML tooli
 
 scripts/update.sh                                    # rebuild EVERY dataset + publish
 scripts/update.sh data/general-ms/PXD000155/PXD000155.yaml   # just one dataset
-scripts/update.sh --dry-run                          # local only, do not touch the bucket
+scripts/update.sh --dry-run                          # download, convert, upload nothing (rebuilds the catalogs)
 ```
 
 `update.sh` runs the whole pipeline for the selected datasets and is **idempotent** at
 every step: **download → convert → upload → rebuild catalogs → publish site**. Skip steps
-with `--no-convert` / `--no-upload` / `--no-publish`.
+with `--no-fetch` / `--no-convert` / `--no-upload` / `--no-publish`. Only what a dataset
+converts is uploaded: its `.mzpeak`, the raw unit it was made from, and the files its
+convert flags name (`--sdrf`, `--image`, `--config`).
 
 ## Add / remove a dataset
 
@@ -43,9 +45,11 @@ scripts/update.sh data/<tile>/<id>/<id>.yaml
 .
 ├── README.md                 # this file
 ├── HOW-TO-ADD-DATA.txt        # how to add / remove a dataset
+├── REMOVED.md                # datasets removed from the corpus, and why
 ├── .gitignore                # commits only YAML + generated _catalog.md; ignores all data
 ├── cors.json                 # bucket CORS policy (S3 publishing)
 ├── docs/CORPUS.md            # narrative inventory: every dataset, accession + source
+├── docs/pruned/              # one record per `sync-s3.sh --prune`: the keys it deleted
 ├── data/
 │   ├── TEMPLATE.yaml         # copy this to start a new dataset
 │   └── <tile>/               # one of: general-ms, ims-examples, imzml-examples,
@@ -58,11 +62,12 @@ scripts/update.sh data/<tile>/<id>/<id>.yaml
     ├── fetch-dataset.py      # download a dataset's files (idempotent)
     ├── convert-dataset.py    # raw -> mzPeak via mzpeak-convert (idempotent)
     ├── build-catalogs.py     # regenerate every _catalog.md from the YAML
-    ├── corpus_lib.py         # shared loader / selector resolver
+    ├── corpus_lib.py         # loader, selector, and the conversion-unit rule (upload / list / prune)
+    ├── test_corpus_lib.py    # self-check for that rule: python3 scripts/test_corpus_lib.py
     ├── build-corpus-site.sh  # canonical site builder (index + per-tile pages + ratio plots)
-    ├── make-s3-index.py      # render the site from the live bucket listing (stdlib only)
+    ├── make-s3-index.py      # render the site from the live bucket listing (needs PyYAML)
     ├── make-ratio-plots.py   # per-category compression-ratio figures
-    ├── sync-s3.sh            # bulk-sync local .mzpeak to S3
+    ├── sync-s3.sh            # publish each dataset's converted unit; --prune deletes the rest
     └── push-index-stackit.sh # rebuild + deploy index.html
 ```
 
@@ -79,17 +84,36 @@ scripts/update.sh data/<tile>/<id>/<id>.yaml
 
 ## Publishing to S3
 
-The browsable site is regenerated **from the live bucket listing**, so it always matches
-what's actually deposited. `update.sh` does this automatically; to publish without
-re-fetching:
+The bucket holds, per dataset, only **what that dataset converts**: its `.mzpeak`, the raw
+unit it was made from, and the files its convert flags name. A `.d`/`.raw` bundle stays a
+`<unit>.zip` when the bucket already holds that zip, or when this checkout holds one that
+opens and holds just the unit at its declared size. The unit comes from the descriptor —
+`convert.input`, or the `unit` a conversion recorded — so the rule is the same on every
+machine. The site lists exactly that, with each card's raw size measured on the unzipped unit.
+
+```sh
+bash scripts/sync-s3.sh --dry-run --prune   # plan: what would be uploaded and deleted
+bash scripts/sync-s3.sh                     # upload each dataset's unit, rebuild + deploy the site
+bash scripts/sync-s3.sh --prune             # ... and delete every object no conversion uses
+```
+
+`--prune` deletes deposit archives, a deposit's other runs, READMEs, side files, datasets
+that name nothing to convert, and datasets recorded in `REMOVED.md`. It refuses to run while
+git shows a descriptor or `REMOVED.md` uncommitted (a dry run only warns), holds back any
+dataset whose `.mzpeak`, raw (in full: every file at its size, an imzML's `.ibd`, a `.wiff`'s
+`.wiff.scan`) or flag inputs are not on the bucket, writes the keys it deletes to `docs/pruned/<UTC time>.tsv` first, and checks
+afterwards that exactly those keys are gone. **Bucket versioning is off: a delete cannot be
+undone.**
+
+To rebuild the site alone, from the catalogs and the live listing:
 
 ```sh
 python3 scripts/build-catalogs.py     # YAML        -> _catalog.md
 bash    scripts/build-corpus-site.sh  # _catalog.md + bucket -> index.html + per-tile pages
 ```
 
-`build-corpus-site.sh` is the only supported way to publish the site. Public read is served
-by the bucket's root GetObject policy; `cors.json` allows Range requests from the site origin.
+Public read is served by the bucket's root GetObject policy; `cors.json` allows Range
+requests from the site origin.
 
 ## Relationship to other repos
 

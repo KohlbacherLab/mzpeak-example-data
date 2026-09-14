@@ -10,3 +10,4 @@ convert:
   # embed the pre-ablation optical image (its name doesn't match the <stem>-opticalimage auto-pattern).
   # --image resolves relative to cwd (repo root when run via update.sh / convert-dataset.py).
   flags: --image data/imzml-examples/zenodo-LA-ESI/imzML_LA-ESI/180817_Thaliana_leaf_bottom_1_0840_preabl_polX30.tif
+unit: "imzML_LA-ESI/180817_NEG_Thaliana_Leaf_bottom_1_0841.imzML"

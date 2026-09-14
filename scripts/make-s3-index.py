@@ -7,11 +7,15 @@ Reads `aws s3api list-objects-v2 ... --output json` on stdin and writes, into th
     <outdir>/README.md         flat markdown manifest (absolute public URLs)
 
 Usage:  ... | make-s3-index.py <outdir>
-Stdlib only. Subset = top-level key prefix; dataset group = first two path levels.
+Needs PyYAML: corpus_lib.py reads the dataset descriptors, so each card lists only the unit the dataset
+converted. Subset = top-level key prefix; dataset group = first two path levels.
 """
 import sys, os, json, html, re, glob
 from urllib.parse import quote
 from collections import defaultdict, OrderedDict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import corpus_lib as C
 
 
 def md_text(s):
@@ -35,7 +39,7 @@ GITHUB = "https://github.com/kohlbacherlab/mzpeak-example-data"
 SUBSETS = OrderedDict([
     ("general-ms", dict(slug="general-ms", title="General MS Data", icon="\U0001F4C8", accent="#1558d6",
         blurb="Non-imaging LC-/GC-MS instrument-vendor examples (Thermo, Bruker, SCIEX, Agilent, Shimadzu, "
-              "Waters) — published mzML converted to mzPeak.", imaging=False,
+              "Waters) — each run's vendor raw (or its published mzML) converted to mzPeak.", imaging=False,
         prov="<b>Provenance.</b> Openly published runs from <b>PRIDE</b>, <b>MetaboLights</b>, <b>MassIVE</b> "
              "and <b>Zenodo</b> spanning 6 vendors and the major analyzer classes — Orbitrap, Q-TOF / UHR-QTOF, "
              "FT-ICR, pure ion trap, triple-quad (SRM/MRM), QqLIT, TIMS &amp; DTIMS ion mobility, DIA, and "
@@ -50,13 +54,13 @@ SUBSETS = OrderedDict([
              "+ bright-field per section); and the ms-imaging.org <b>Example 1</b> 3×3-pixel pairs "
              "(Schramm et al. 2012). All are openly licensed public deposits.")),
     ("sdrf-examples", dict(slug="sdrf", title="Study Design Embedding", icon="\U0001F9EC", accent="#8250df",
-        blurb="Proteomics &amp; metabolomics studies shipping an SDRF / ISA-Tab sample annotation, kept "
-              "alongside the original vendor RAW and the mzML → mzPeak conversions.", imaging=False,
+        blurb="Proteomics &amp; metabolomics studies with an SDRF sample annotation — one run per study, "
+              "converted from mzML with the study SDRF embedded in the mzPeak.", imaging=False,
         prov="<b>Provenance.</b> HUPO-PSI / bigbio community-curated SDRF annotations over PRIDE "
-             "(PXD009465 · PXD009909 · PXD011799 · PXD014145 · PXD020187) and MetaboLights "
-             "(MTBLS1129 SDRF · MTBLS5358 native ISA-Tab) studies — label-free plus TMT 6/10/11-plex "
-             "isobaric designs. The full chain — SDRF/ISA metadata + vendor RAW + mzML + mzPeak — is "
-             "stored here; each dataset's <code>urls.txt</code> records the original source.")),
+             "(PXD009465 · PXD011799 · PXD014145 · PXD020187) and MetaboLights (MTBLS1129) studies — "
+             "label-free plus TMT 6/10/11-plex isobaric designs. Each dataset holds one run's mzML, its mzPeak "
+             "(carrying the study SDRF verbatim as <code>sample_metadata/sdrf.tsv</code>) and the SDRF table; "
+             "the study's other runs and its vendor RAW stay at the named accession.")),
     ("pwiz-examples", dict(slug="pwiz-tests", title="ProteoWizard test corpus", icon="\U0001F9EA", accent="#bc4c00",
         blurb="The ProteoWizard <code>vendor_readers</code> test set across all vendors — broad mzML → "
               "mzPeak conversion coverage (the converter's regression corpus).", imaging=False,
@@ -65,15 +69,14 @@ SUBSETS = OrderedDict([
              "per-vendor reader-regression files redistributed under the ProteoWizard Apache-2.0 license; "
              "the converter's broad vendor-coverage net.")),
     ("tof-grid-examples", dict(slug="tof-grid", title="TOF Grid-Profile", icon="\U0001F4CF", accent="#137775",
-        blurb="Time-of-flight <b>profile</b> runs (SCIEX SWATH/DIA, Bruker microTOF, Agilent QTOF) kept "
-              "with their vendor RAW and the off-box <code>msconvert</code> → profile mzML → mzPeak chain — "
-              "the corpus behind mzPeak's flight-time grid-encoding evaluation.", imaging=False,
-        prov="<b>Provenance.</b> QTOF runs acquired in SWATH/DIA (grid/window) mode, the 2-D <i>m/z</i> × scan "
-             "structure the grid encoding targets. SCIEX TripleTOF 6600 SWATH from PRIDE "
-             "(PXD071869 · PXD011326) and MassIVE (MSV000090684 · MSV000090136 · MSV000093587); a Bruker "
-             "microTOF-Q BAF run (PXD059108); and two Agilent QTOF deposits (PXD059765 · PXD041903) that are "
-             "centroid-only at source and so carry RAW without a profile conversion. Each dataset names its "
-             "accession; all are openly licensed public deposits.")),
+        blurb="SCIEX time-of-flight runs (TripleTOF / ZenoTOF, SWATH/DIA and MRM-HR) read with the native SCIEX "
+              "reader, which recovers each run's flight-time grid from the vendor calibration — the corpus "
+              "behind mzPeak's grid encoding.", imaging=False,
+        prov="<b>Provenance.</b> SCIEX QTOF runs in SWATH/DIA (grid/window) and MRM-HR mode, the 2-D <i>m/z</i> × "
+             "scan structure the grid encoding targets, from PRIDE (PXD071869 · PXD011326) and MassIVE "
+             "(MSV000090684 · MSV000093587 · MSV000095995). Each dataset holds one run's vendor <code>.wiff</code> "
+             "(with its <code>.wiff.scan</code>/<code>.wiff2</code>) and its mzPeak, and names its accession; all "
+             "are openly licensed public deposits.")),
     ("general-ms", dict(slug="general-ms", title="General MS Demonstrators (raw)", icon="\U0001F9F0", accent="#9a6700",
         blurb="Native vendor raw for the broad General-MS demonstrator set (Agilent, Bruker, SCIEX, Shimadzu, "
               "Thermo, Waters) — hosted here as direct conversion inputs; one representative unit per dataset.", imaging=False,
@@ -216,15 +219,13 @@ def hs(n):
 
 PLOT_MIN_MB = 50                       # only datasets whose original input exceeds this are plotted
 _IMG_EXT = (".tif", ".tiff", ".png", ".jpg", ".jpeg", ".svs", ".bmp")
-_VENDOR_RAW_EXT = (".raw", ".wiff", ".wiff.scan", ".wiff2", ".tdf", ".tdf_bin", ".baf", ".yep", ".uimf")
-# Zipped vendor raw kept as a single object (Bruker `.d.zip`, Waters `.raw.zip`, SCIEX `.wiff.zip`, …)
-# also counts as raw — otherwise tiles that host their raw zipped (IMS, tof-grid) get raw_b = 0.
-_VENDOR_RAW_ZIP_RE = re.compile(r"\.(d|raw|wiff|wiff\.scan|wiff2|tdf|baf|yep|uimf)\.zip$")
+_VENDOR_RAW_EXT = (".raw", ".wiff", ".wiff.scan", ".wiff2", ".tdf", ".tdf_bin", ".baf", ".yep", ".uimf", ".lcd")
 _META_EXT = (".md", ".csv", ".xml", ".xlsx", ".txt", ".json", ".orig-published-checksum", ".tsv")
 
 
 def _kind(rel):
-    """Classify one member into a file-kind used by the size tiers."""
+    """Classify one member into a file-kind used by the size tiers. A `.zip` falls through to "other" and
+    counts in no tier: its size is not the size of the raw inside it (tiers() takes that from `raw_bytes`)."""
     low = rel.lower()
     base = low.rsplit("/", 1)[-1]
     if low.endswith(".mzpeak"):
@@ -237,11 +238,7 @@ def _kind(rel):
         return "mzml"
     if low.endswith(".ibd"):
         return "ibd"
-    if (low.endswith(_VENDOR_RAW_EXT) or _VENDOR_RAW_ZIP_RE.search(low)
-            or any(seg.endswith((".d", ".raw")) for seg in low.split("/")[:-1])
-            or low.endswith(".zip")):     # a bare .zip in a data tile is a zipped vendor raw archive
-                                          # (e.g. TimsTOF_..._Dilution.zip, XinjiangecotyperootRAW.zip) — the
-                                          # corpus stores raw zipped; every published-tile .zip is vendor raw
+    if low.endswith(_VENDOR_RAW_EXT) or any(seg.endswith((".d", ".raw")) for seg in low.split("/")[:-1]):
         return "vraw"
     if low.endswith(_META_EXT):
         return "meta"
@@ -250,36 +247,16 @@ def _kind(rel):
     return "other"
 
 
-def size_tiers(files, imaging, scope="unit"):
-    """Return (raw_b, mzml_b, mzpeak_b) under the Raw / mzML(imzML) / mzPeak tier definitions.
+def size_tiers(files, imaging):
+    """Return (raw_b, mzml_b, mzpeak_b) under the Raw / mzML(imzML) / mzPeak tier definitions, summed over
+    `files` — already cut down by unit_only() to the converted unit, so Raw is the raw that became the
+    mzPeak, never a deposit archive or the deposit's other runs.
 
-    scope="unit" (default, for the RATIO PLOTS): scope to the CONVERSION INPUT UNIT only — the file(s)
-    named by `convert.input` that actually became the mzPeak, NOT everything under the dataset's S3
-    prefix. mzpeak-convert writes `<stem>.mzpeak` where `stem = splitext(convert.input)`, so the unit
-    is the objects sharing that stem: the file, its vendor sidecars (`X.wiff`+`X.wiff.scan`+`X.wiff2`),
-    the `X.d/…` bundle, or `X.imzML`+`X.ibd`. This keeps the ratio like-for-like — a dataset that
-    publishes a full multi-file study alongside one converted fraction (SDRF) is scored on the fraction,
-    and an mzML-sourced dataset with no vendor raw for that unit correctly reports raw_b = 0.
-
-    scope="all" (for the CARD-HEADER DISPLAY): sum every object under the prefix by kind, so the card
-    reports the real sizes actually stored for the dataset — including a full raw deposit whose archive
-    name differs from the converted run (e.g. PXD059079's `TimsTOF_..._Dilution.zip`), which the unit
-    scope would otherwise omit and show as `raw n.a.`.
-
-    Non-imaging:  Raw = vendor RAW (.raw/.d/.wiff/.zip …) + optical images ;  mzML = the .mzML + images
+    Non-imaging:  Raw = vendor RAW (.raw/.d/.wiff …) + optical images ;  mzML = the .mzML + images
     Imaging:      Raw = .ibd (+ images) ;  mzML = .imzML + .ibd (+ images)  ('imzML + raw images')"""
     b = {"mzpeak": 0, "image": 0, "imzml": 0, "mzml": 0, "ibd": 0, "vraw": 0, "meta": 0, "other": 0}
-    if scope == "all":
-        for rel, _key, s in files:
-            b[_kind(rel)] += s
-    else:
-        stems = [rel[:-len(".mzpeak")] for rel, _key, _s in files if rel.lower().endswith(".mzpeak")]
-        for rel, _key, s in files:
-            for st in stems:                          # a bucket object counts only if it belongs to a unit
-                if rel == st + ".mzpeak":
-                    b["mzpeak"] += s; break
-                if rel.startswith(st) and len(rel) > len(st) and rel[len(st)] in "./":
-                    b[_kind(rel)] += s; break
+    for rel, _key, s in files:
+        b[_kind(rel)] += s
     if imaging:
         raw = b["ibd"] + b["image"]
         mzml = b["imzml"] + b["ibd"] + b["image"]
@@ -295,37 +272,25 @@ def input_size(files, imaging):
     return raw if raw > 0 else mzml
 
 
-_DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
-_MZML_BYTES_CACHE = {}
-def desc_mzml(group):
-    """Stored converted-mzML size (bytes) from the descriptor's `mzml_bytes` key. mzML files are NOT
-    kept on S3 (they inflate past the raw); only the size is recorded, next to the raw files in the
-    dataset .yaml, so the mzPeak-vs-mzML comparison can be shown without storing the mzML. 0 if absent."""
-    if group in _MZML_BYTES_CACHE:
-        return _MZML_BYTES_CACHE[group]
-    val = 0
-    parts = group.split("/", 1)
-    if len(parts) == 2:
-        try:
-            import yaml
-            for y in glob.glob(os.path.join(_DATA_DIR, parts[0], parts[1], "*.y*ml")):
-                d = yaml.safe_load(open(y)) or {}
-                if isinstance(d.get("mzml_bytes"), (int, float)) and d["mzml_bytes"] > 0:
-                    val = int(d["mzml_bytes"]); break
-        except Exception:                                                # noqa: BLE001
-            val = 0
-    _MZML_BYTES_CACHE[group] = val
-    return val
+def desc_bytes(group, key):
+    """A size recorded in the dataset's descriptor (0 if absent), for what the bucket cannot show:
+    `mzml_bytes` — the mzML converted from the unit, never kept on S3 (it inflates past the raw) — and
+    `raw_bytes` — the unit's raw, uncompressed (convert-dataset.py records it): a raw kept as a zip, or
+    not yet published, has no raw size on the bucket."""
+    v = (DESCRIPTORS.get(group) or {}).get(key)
+    return int(v) if isinstance(v, (int, float)) and v > 0 else 0
 
 
-def head_sizes(files, imaging, mzml_override=0):
-    """Accordion-header string: 'raw R, mzML M, mzPeak P (P/R%/P/M%)' with n.a. fallbacks.
-    Uses scope="all" so the card reports the real sizes stored for the dataset (the plots use the
-    unit scope; here we inventory what's actually on the bucket). `mzml_override` supplies the stored
-    converted-mzML size when no mzML file is on the bucket."""
-    raw, mzml, mzp = size_tiers(files, imaging, scope="all")
-    if mzml == 0 and mzml_override:
-        mzml = mzml_override
+def tiers(group, files, imaging):
+    """(raw_b, mzml_b, mzpeak_b) of one dataset: its listed files, or the descriptor's recorded size where
+    the files show none."""
+    raw, mzml, mzp = size_tiers(files, imaging)
+    return raw or desc_bytes(group, "raw_bytes"), mzml or desc_bytes(group, "mzml_bytes"), mzp
+
+
+def head_sizes(group, files, imaging):
+    """Accordion-header string: 'raw R, mzML M, mzPeak P (P/R%/P/M%)' with n.a. fallbacks."""
+    raw, mzml, mzp = tiers(group, files, imaging)
     if raw == 0 and mzml == 0 and mzp == 0:
         return ""                      # metadata-only dataset (e.g. SDRF/ISA tsv) — no size line
     raw_s = f"raw {hs(raw)}" if raw > 0 else "Raw n.a."
@@ -370,6 +335,8 @@ for k, s in objs:
     if len(parts) <= 1:
         group, rel = "(root)", parts[-1]
     else:
+        if not parts[1]:                   # a key with an empty dataset segment ('tile//x') names no dataset
+            continue
         gp = parts[:2]
         group = "/".join(gp)
         rel = "/".join(parts[len(gp):])
@@ -377,6 +344,23 @@ for k, s in objs:
     if name in SKIP_GROUP_NAMES:           # drop loose test artifacts / per-dir READMEs
         continue
     subsets[top][group].append((rel, k, s))
+
+
+# List only what each dataset converted — corpus_lib.unit_keep, the rule `sync-s3.sh --prune` deletes the
+# rest by. pwiz-examples (never synced) is listed whole; a dataset that converted nothing, or that REMOVED.md
+# retires, drops out of the site.
+DESCRIPTORS = {}
+_retired = C.retired()
+for top in subsets:
+    if top not in C.PUBLISHED_TILES:
+        continue
+    for g in list(subsets[top]):
+        if "/" not in g:
+            continue
+        DESCRIPTORS[g] = C.group_descriptor(g)
+        subsets[top][g] = C.unit_only(subsets[top][g], DESCRIPTORS[g], g in _retired)
+        if not subsets[top][g]:
+            del subsets[top][g]
 
 # preserve SUBSETS order, then any extras alphabetically
 order = [p for p in SUBSETS if p in subsets] + sorted(p for p in subsets if p not in SUBSETS)
@@ -405,9 +389,7 @@ def qualifying(prefix):
     out = []
     for g, files in subsets[prefix].items():
         ds = g.split("/", 1)[1] if "/" in g else g
-        raw, mzml, mzp = size_tiers(files, imaging)
-        if mzml == 0:
-            mzml = desc_mzml(g)                       # stored converted-mzML size (file not on S3)
+        raw, mzml, mzp = tiers(g, files, imaging)
         if raw > PLOT_MIN_MB * 1024 * 1024 and mzp > 0:
             out.append((ds, raw, mzml, mzp, raw))
     return out
@@ -644,7 +626,7 @@ def render_files(groups, imaging):
         ds = g.split("/", 1)[1] if "/" in g else g
         desc = DATASETS.get(ds, "")
         deschtml = f'<span class="dsdesc">{desc}</span>' if desc else ""
-        hsz = head_sizes(files, imaging, desc_mzml(g))
+        hsz = head_sizes(g, files, imaging)
         sizes_html = f'<br><span class="sizes">{html.escape(hsz)}</span>' if hsz else ""
         rows.append(f'<details><summary><span class="dsname"><span class="ds">{html.escape(ds)}</span>{deschtml}</span>'
                     f'<span class="meta">{len(files)} files{sizes_html}</span></summary><ul class="files">')
@@ -793,9 +775,7 @@ with open(os.path.join(outdir, "ratios.tsv"), "w") as f:
         for g in sorted(subsets[p]):
             files = sorted(subsets[p][g])
             ds = g.split("/", 1)[1] if "/" in g else g
-            raw, mzml, mzp = size_tiers(files, m["imaging"])
-            if mzml == 0:
-                mzml = desc_mzml(g)                   # stored converted-mzML size (file not on S3)
+            raw, mzml, mzp = tiers(g, files, m["imaging"])
             inp = raw if raw > 0 else mzml
             f.write(f"{m['slug']}\t{m['title']}\t{ds}\t{raw}\t{mzml}\t{mzp}\t{inp}\n")
 

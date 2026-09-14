@@ -5,3 +5,4 @@ description: MetaboLights MTBLS1129 · Waters Xevo G2-XS QTof — label-free met
 files:
 - url: https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS1129/FILES/QC01.mzML
   path: QC01.mzML
+unit: "QC01.mzML"

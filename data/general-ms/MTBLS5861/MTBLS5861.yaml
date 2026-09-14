@@ -18,3 +18,4 @@ convert:
   # the validator.
   input: HEK_PosOAD1.lcd
   flags: ''
+raw_bytes: 63188992

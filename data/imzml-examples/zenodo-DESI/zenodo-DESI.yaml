@@ -1,7 +1,7 @@
 id: zenodo-DESI
 tile: imzml-examples
 title: DESI imaging of colorectal-adenoma tissue
-description: Zenodo 10084132 · DESI imaging of colorectal-adenoma tissue (7 sections / cores).
+description: Zenodo 10084132 · DESI imaging of colorectal-adenoma tissue — one section (cores 90, 100, 110, 120) of the seven in the deposit.
 files:
 - url: https://zenodo.org/api/records/10084132/files/imzML_DESI.zip/content
   path: imzML_DESI.zip

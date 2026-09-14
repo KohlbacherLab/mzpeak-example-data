@@ -6,3 +6,4 @@ files:
 - url: https://raw.githubusercontent.com/ProteoWizard/pwiz/master/pwiz/data/vendor_readers/Waters/Reader_Waters_Test.data/QC_LCMS2-2_23_268-1-1.mzML
   path: QC_LCMS2-2_23_268-1-1.mzML
   bytes: 85079
+unit: "QC_LCMS2-2_23_268-1-1.mzML"

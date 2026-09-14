@@ -7,7 +7,7 @@ imaging: false
 order: 1
 ---
 
-Non-imaging LC-/GC-MS instrument-vendor examples (Thermo, Bruker, SCIEX, Agilent, Shimadzu, Waters) — published mzML converted to mzPeak.
+Non-imaging LC-/GC-MS instrument-vendor examples (Thermo, Bruker, SCIEX, Agilent, Shimadzu, Waters) — each run's vendor raw (or its published mzML) converted to mzPeak.
 
 <b>Provenance.</b> Openly published runs from <b>PRIDE</b>, <b>MetaboLights</b>, <b>MassIVE</b> and <b>Zenodo</b> spanning 6 vendors and the major analyzer classes — Orbitrap, Q-TOF / UHR-QTOF, FT-ICR, pure ion trap, triple-quad (SRM/MRM), QqLIT, TIMS &amp; DTIMS ion mobility, DIA, and GC electron-ionization. Each dataset below names its accession and source publication.
 
@@ -30,9 +30,6 @@ MetaboLights MTBLS520 · Bruker micrOTOF-Q II ESI-QTOF (bryophyte seasonal metab
 
 ### bruker-timstof-pro
 MassIVE MSV000101607 · Bruker timsTOF Pro 2 — TIMS-PASEF proteomics (SBA415); native TDF .d.
-
-### sciex-qtrap-6500
-MetaboLights MTBLS14853 · SCIEX QTRAP 6500 — native vendor `.wiff` (replaces PXD066465, which deposited no raw).
 
 ### sciex-tripletof-6600
 SCIEX <b>TripleTOF 6600</b> — DIA/SWATH acquisition; broad-vendor demonstrator for the SCIEX QTOF family, converted through the native Clearcore2 reader. Zenodo 17416537.
@@ -113,7 +110,7 @@ MetaboLights · Shimadzu LCMS-9030 Q-TOF — lipidomics (OAD), native vendor raw
 MassIVE · Thermo Orbitrap Astral — DDA-TMT, native vendor raw `.raw`. Broad-vendor demonstrator (raw only; one representative run).
 
 ### PXD018751
-PRIDE · Thermo LCQ Deca XP — IEF/SCX/RPLC proteomics, vendor raw `.raw` (zip). Broad-vendor demonstrator (raw only; one representative run).
+PRIDE · Thermo LCQ Deca XP — IEF/SCX/RPLC proteomics, vendor raw `.raw`. Broad-vendor demonstrator (raw only; one representative run).
 
 ### PXD057269
 PRIDE · Thermo TSQ Altis — SRM, vendor raw `.raw`. Broad-vendor demonstrator (raw only; one representative run).

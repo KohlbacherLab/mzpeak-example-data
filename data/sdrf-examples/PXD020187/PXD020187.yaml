@@ -6,6 +6,7 @@ files:
 - url: https://raw.githubusercontent.com/bigbio/sdrf-annotated-datasets/main/datasets/PXD020187/PXD020187.sdrf.tsv
   path: PXD020187.sdrf.tsv
   bytes: 6522
+# the converted mzML is ThermoRawFileParser 2.0.0.0 output of https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/08/PXD020187/D2_Nat_2.raw
 convert:
   # SDRF-EMBEDDED demonstrator: the run is converted from mzML with `--sdrf`, which stores the
   # study's SDRF TSV verbatim inside the archive as `sample_metadata/sdrf.tsv`, with

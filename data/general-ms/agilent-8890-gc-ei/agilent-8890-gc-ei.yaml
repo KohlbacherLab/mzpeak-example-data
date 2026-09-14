@@ -5,3 +5,4 @@ description: MetaboLights MTBLS11550 · Agilent 8890 GC / 7000D — electron-ion
 files:
 - url: https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS11550/FILES/DERIVED_FILES/GC/EFWS-1.mzML
   path: EFWS-1.mzML
+unit: "EFWS-1.mzML"

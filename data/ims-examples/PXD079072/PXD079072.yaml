@@ -1,10 +1,12 @@
 id: PXD079072
 tile: ims-examples
 title: 'Orbitrap Fusion Lumos + FAIMS · histone ubiquitylation'
-description: 'Thermo Orbitrap Fusion Lumos with a <b>FAIMS</b> interface — field-asymmetric ion mobility, bottom-up LC-MS/MS of hemimethylated-CG-guided histone ubiquitylation in <i>Xenopus laevis</i>. 1.3 GB raw → 0.7 GB mzPeak. PRIDE PXD079072.'
+description: 'Thermo Orbitrap Fusion Lumos with a <b>FAIMS</b> interface — field-asymmetric ion mobility, bottom-up LC-MS/MS of hemimethylated-CG-guided histone ubiquitylation in <i>Xenopus laevis</i>. PRIDE PXD079072.'
 files:
 - url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/05/PXD079072/Xinyi3.raw
   path: Xinyi3.raw
   bytes: 1274361062
 # mzML size from convert.input (mzpeak-convert --to mzml); file NOT stored on S3.
 mzml_bytes: 3177524541
+raw_bytes: 1274361062
+unit: "Xinyi3.raw"

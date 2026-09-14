@@ -7,9 +7,9 @@ imaging: false
 order: 4
 ---
 
-Proteomics &amp; metabolomics studies shipping an SDRF / ISA-Tab sample annotation, kept alongside the original vendor RAW and the mzML → mzPeak conversions.
+Proteomics &amp; metabolomics studies with an SDRF sample annotation — one run per study, converted from mzML with the study SDRF embedded in the mzPeak.
 
-<b>Provenance.</b> HUPO-PSI / bigbio community-curated SDRF annotations over PRIDE (PXD009465 · PXD009909 · PXD011799 · PXD014145 · PXD020187) and MetaboLights (MTBLS1129 SDRF · MTBLS5358 native ISA-Tab) studies — label-free plus TMT 6/10/11-plex isobaric designs. The full chain — SDRF/ISA metadata + vendor RAW + mzML + mzPeak — is stored here; each dataset's <code>urls.txt</code> records the original source.
+<b>Provenance.</b> HUPO-PSI / bigbio community-curated SDRF annotations over PRIDE (PXD009465 · PXD011799 · PXD014145 · PXD020187) and MetaboLights (MTBLS1129) studies — label-free plus TMT 6/10/11-plex isobaric designs. Each dataset holds one run's mzML, its mzPeak (carrying the study SDRF verbatim as <code>sample_metadata/sdrf.tsv</code>) and the SDRF table; the study's other runs and its vendor RAW stay at the named accession.
 
 ## datasets
 

@@ -11,3 +11,4 @@ files:
   path: HR2MSImouseurinarybladderS096-results.csv
 - url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2014/11/PXD001283/HR2MSImouseurinarybladderS096.ibd
   path: HR2MSImouseurinarybladderS096.ibd
+unit: "HR2MSImouseurinarybladderS096.imzML"

@@ -7,3 +7,4 @@ files:
   path: Example_Processed.imzML
 - url: https://raw.githubusercontent.com/beny/imzml/master/data/Example_Processed.ibd
   path: Example_Processed.ibd
+unit: "Example_Processed.imzML"

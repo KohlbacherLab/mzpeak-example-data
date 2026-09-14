@@ -12,3 +12,4 @@ convert:
 # NOT stored on S3 (it inflates past the raw); only the size is recorded, for the mzPeak-vs-mzML
 # comparison. (Re)generate with scripts/measure-mzml.sh.
 mzml_bytes: 346164045
+raw_bytes: 126838749

@@ -39,3 +39,4 @@ files:
 convert:
   input: DIrwin_spleen_macrophages_aged_b-thal_3133_S2-F12_1_13373.d   # native TDF reader
   flags: ''   # timsTOF TDF: the converter's own defaults since 0.12.1 — ims-compact, CHUNKED layout, zstd 22
+raw_bytes: 1764947804

@@ -13,10 +13,11 @@ Everything is driven by small YAML files. To ADD a dataset:
   (Or do step 1 by hand: copy data/TEMPLATE.yaml to data/<tile>/<id>/<id>.yaml --
    the folder name IS the id, and the harness checks they match.)
 
-Step 3 downloads the files, converts them to mzPeak, uploads them to the storage
-bucket, rebuilds the tile pages, and publishes the website -- for that dataset.
-(Running  scripts/update.sh  with no path does this for ALL datasets -- a full
-rebuild, e.g. on a fresh clone.)
+Step 3 downloads the files, converts them to mzPeak, uploads what was converted
+(the .mzpeak, the raw unit it was made from, and any file the convert flags name)
+to the storage bucket, rebuilds the tile pages, and publishes the website -- for
+that dataset. (Running  scripts/update.sh  with no path does this for ALL
+datasets -- a full rebuild, e.g. on a fresh clone.)
 
 All paths are relative to the repo root (the folder with scripts/ and data/). The repo
 is self-contained: clone it and it works.
@@ -57,7 +58,7 @@ sdrf-examples, tof-grid-examples, pwiz-examples.
   files:                        # every file to retrieve (direct FTP/HTTP links)
     - url: https://ftp.pride.ebi.ac.uk/.../run.raw
       path: run.raw             # where it lands under the folder
-      bytes: 16809984           # optional, verified after download
+      bytes: 16809984           # optional, verified after download and before upload
   convert:                      # optional; omit to convert with defaults
     flags: --via-msconvert      #   extra mzpeak-convert flags
     # input: <unit>             #   convert a specific unit instead of auto-detect
@@ -65,6 +66,15 @@ sdrf-examples, tof-grid-examples, pwiz-examples.
 
   Multi-file unit (e.g. SCIEX .wiff + .wiff.scan): list each file.
   Zip archive to unpack in place: add  unpack: zip  to that file entry.
+
+  What goes to the bucket: only what the dataset converts -- the .mzpeak, the
+  raw unit (a .d/.raw bundle stays <unit>.zip when the bucket already holds that
+  zip, or when the local zip opens and holds just the unit at its declared size)
+  and the files its convert flags name (--sdrf, --image, --config). Everything
+  else in the folder -- a deposit archive, the deposit's other runs, READMEs --
+  stays local. An auto-detected dataset records its unit in the descriptor
+  (unit: ...) when it is converted; that stays the unit until convert.input says
+  otherwise.
 
 
 --------------------------------------------------------------------------------
@@ -74,11 +84,13 @@ sdrf-examples, tof-grid-examples, pwiz-examples.
   scripts/update.sh                              # all datasets
   scripts/update.sh data/<tile>/<id>/<id>.yaml   # just one
   scripts/update.sh --id PXD000155
-  scripts/update.sh --dry-run                    # local only, do not touch the bucket
+  scripts/update.sh --dry-run                    # download, convert, upload nothing
+                                                 # (still rebuilds the catalogs)
 
   Steps:  1 download  2 convert  3 upload  4 rebuild catalogs  5 publish site
-  Skip a step:  --no-convert   --no-upload   --no-publish
-  Every step is idempotent -- re-running only does what is missing.
+  Skip a step:  --no-fetch   --no-convert   --no-upload   --no-publish
+  Every step is idempotent -- re-running only does what is missing. The run exits
+  non-zero when any step failed.
 
   Config (env): ENDPOINT, BUCKET (v09), AWS_PROFILE (stackit),
                 MZPEAK_CONVERT=/path/to/mzpeak-convert
@@ -99,9 +111,18 @@ sdrf-examples, tof-grid-examples, pwiz-examples.
  REMOVE A DATASET
 --------------------------------------------------------------------------------
 
-  1. rm -rf data/<tile>/<id>                                   # descriptor + local data
-  2. aws --endpoint-url "$EP" s3 rm s3://v09/<tile>/<id> --recursive
-  3. python3 scripts/build-catalogs.py && bash scripts/build-corpus-site.sh   # rebuild + republish (prunes the page)
+  1. Record it in REMOVED.md under a heading   ## <tile>/<id> -- <reason>
+  2. rm -rf data/<tile>/<id>                            # descriptor + local data
+  3. python3 scripts/build-catalogs.py                  # drop it from the tile catalog
+  4. git commit REMOVED.md and the removal              # --prune refuses uncommitted descriptors
+  5. bash scripts/sync-s3.sh --dry-run --prune          # check what would be deleted
+     bash scripts/sync-s3.sh --prune                    # purge s3://v09/<tile>/<id>/ + republish
+
+  --prune purges a bucket dataset that has no descriptor only when REMOVED.md
+  records it, holds back any dataset whose unit is not on the bucket in full,
+  refuses to run while a descriptor or REMOVED.md is uncommitted, and writes
+  every deleted key to docs/pruned/ first. Bucket versioning is off: a delete
+  cannot be undone.
 
   To remove a whole tile, also delete data/<tile>/_tile.yaml and
   s3://v09/<tile>/_catalog.md.
@@ -112,6 +133,6 @@ sdrf-examples, tof-grid-examples, pwiz-examples.
 --------------------------------------------------------------------------------
 
   Edit a YAML descriptor, run scripts/update.sh -- it downloads, converts,
-  uploads, regenerates the catalogs, and publishes the site.
+  uploads what was converted, regenerates the catalogs, and publishes the site.
 
 ================================================================================

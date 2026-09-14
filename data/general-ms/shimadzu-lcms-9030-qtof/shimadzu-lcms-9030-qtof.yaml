@@ -17,3 +17,6 @@ convert:
   # The mzML stays in `files` as that oracle, not as the conversion input.
   input: Blind_P1_pos_012.lcd
   flags: ''
+raw_bytes: 55492608
+# mzml_bytes: size of the Blind_P1_pos_012.mzML published beside the raw (recorded 2026-09-14; not the conversion input, so no longer listed)
+mzml_bytes: 37906944

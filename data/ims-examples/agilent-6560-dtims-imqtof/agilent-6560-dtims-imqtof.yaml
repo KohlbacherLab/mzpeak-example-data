@@ -6,3 +6,4 @@ files:
 - url: https://zenodo.org/api/records/18481720/files/CEMS_10ppm.mzML/content
   path: CEMS_10ppm.mzML
   bytes: 3445823
+unit: "CEMS_10ppm.mzML"

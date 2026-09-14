@@ -10,3 +10,4 @@ files:
 convert:
   input: PC_Allan1.d          # start from vendor RAW; Agilent .d via ProteoWizard msconvert (box)
   flags: --via-msconvert
+raw_bytes: 6134799

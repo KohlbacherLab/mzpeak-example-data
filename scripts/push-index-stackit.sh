@@ -26,6 +26,7 @@ B="${BUCKET:-v09}"
 PROFILE="${AWS_PROFILE:-stackit}"
 OUT="${OUTDIR:-out/site}"
 DRYRUN="${DRYRUN:-0}"
+case "$DRYRUN" in 0|1) ;; *) echo "DRYRUN must be 0 or 1, not '$DRYRUN'" >&2; exit 2 ;; esac
 AWS=(aws --profile "$PROFILE" --endpoint-url "$EP")
 
 say(){ echo "[$(date +%H:%M:%S)] $*"; }
@@ -39,7 +40,8 @@ say "listing s3://$B"
 "${AWS[@]}" s3api list-objects-v2 --bucket "$B" --output json > out/v09-listing.json \
   || { echo "ERROR: could not list bucket (check the '$PROFILE' profile / endpoint)" >&2; exit 1; }
 say "generating site -> $OUT"
-python3 scripts/make-s3-index.py "$OUT" < out/v09-listing.json
+python3 scripts/make-s3-index.py "$OUT" < out/v09-listing.json \
+  || { echo "ERROR: site generation failed — nothing deployed" >&2; exit 1; }
 # 2b) render per-category compression box-scatter PNGs from the emitted ratios.tsv (needs matplotlib;
 #     non-fatal if absent — the pages just won't have an <img> to show).
 say "rendering per-category ratio plots -> $OUT/*.png"
@@ -78,8 +80,6 @@ for f in "$OUT"/*.sh; do
     say "put $(basename "$f")"
   else say "FAIL $(basename "$f")"; rc=1; fi
 done
-# 3d) remove the OLD pwiz.html (superseded by the standalone pwiz-tests.html) if present on the bucket
-"${AWS[@]}" s3 rm "s3://$B/pwiz.html" --only-show-errors 2>/dev/null && say "removed stale pwiz.html" || true
 
 # 4) verify the landing page is publicly served as HTML (200 + text/html)
 url="$EP/$B/index.html"

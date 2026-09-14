@@ -10,3 +10,6 @@ files:
   bytes: 73054467
 convert:
   input: 2013_30_Amrutha_050713_1.raw   # start from vendor RAW (Thermo native reader; needs .NET/box)
+raw_bytes: 73054467
+# mzml_bytes: size of the 2013_30_Amrutha_050713_1.mzML published beside the raw (recorded 2026-09-14; not the conversion input, so no longer listed)
+mzml_bytes: 181980315

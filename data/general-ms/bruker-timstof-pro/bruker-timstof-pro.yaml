@@ -163,3 +163,6 @@ files:
   bytes: 140
 convert:
   input: SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d   # start from vendor RAW (native Bruker TDF reader on the box)
+raw_bytes: 2199811964
+# mzml_bytes: size of the SBA415.mzML published beside the raw (recorded 2026-09-14; not the conversion input, so no longer listed)
+mzml_bytes: 1453824675

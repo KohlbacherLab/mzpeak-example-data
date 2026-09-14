@@ -11,3 +11,5 @@ files:
 convert:
   input: auto
   flags: --via-msconvert --tof-grid auto --zstd-level 12
+raw_bytes: 340009934
+unit: "TD/08Jan2022_InMu_TD.raw"

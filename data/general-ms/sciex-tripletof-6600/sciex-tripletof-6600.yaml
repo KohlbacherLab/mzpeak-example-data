@@ -5,3 +5,4 @@ description: 'SCIEX <b>TripleTOF 6600</b> — DIA/SWATH acquisition; broad-vendo
 files:
 - url: https://zenodo.org/api/records/17416537/files/12_80.mzML/content
   path: 12_80.mzML
+unit: "12_80.mzML"

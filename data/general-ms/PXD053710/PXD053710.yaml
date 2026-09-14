@@ -11,3 +11,5 @@ files:
 convert:
   input: auto
   flags: --via-msconvert --tof-grid auto --zstd-level 12
+raw_bytes: 688746064
+unit: "230120-Exposome_A10-526-C_EX_1ul_zSWATH_37m_r01.wiff"

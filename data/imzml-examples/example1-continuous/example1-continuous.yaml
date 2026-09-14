@@ -7,3 +7,4 @@ files:
   path: Example_Continuous.imzML
 - url: https://raw.githubusercontent.com/beny/imzml/master/data/Example_Continuous.ibd
   path: Example_Continuous.ibd
+unit: "Example_Continuous.imzML"

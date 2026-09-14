@@ -1,7 +1,10 @@
 id: zenodo-18187395-GBM-multimodal
 tile: imzml-examples
 title: glioblastoma MALDI phenomics
-description: 'Zenodo 18187395 · glioblastoma MALDI phenomics — the multi-optical case: H&amp;E whole-slide (.svs) + bright-field (.tif) per section.'
+description: 'Zenodo 18187395 · glioblastoma MALDI phenomics — the multi-optical case: H&amp;E whole-slide (.svs) + bright-field (.tif) per section. CC-BY-4.0.'
+# One of the record's 29 section zips (24_Test_P15_r2, the smallest). A section zip has no top-level folder, so it
+# unpacks straight into this folder: imzml/ (imzML + ibd), HE-XML/ (H&E .svs + annotation .xml), Optical/ (.tif),
+# TM/ (MSI-to-histology transform .xlsx). Index of all sections: .../files/directory_tree.txt/content
 files:
 - url: https://zenodo.org/api/records/18187395/files/24_Test_P15_r2.zip/content
   path: 24_Test_P15_r2.zip
@@ -9,3 +12,4 @@ files:
 convert:
   # multi-optical demonstrator: embed BOTH the H&E whole-slide (.svs, ~173 MB) and the bright-field (.tif, ~28 MB).
   flags: --image data/imzml-examples/zenodo-18187395-GBM-multimodal/HE-XML/P1_patientset2_102524_104850_aperioID1010549.svs --image data/imzml-examples/zenodo-18187395-GBM-multimodal/Optical/Patientset2_Rep2_0001.tif
+unit: "imzml/Test_P15_r2.imzML"

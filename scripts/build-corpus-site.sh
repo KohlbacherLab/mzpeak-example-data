@@ -49,7 +49,8 @@ say "listing s3://$B"
 "${AWS[@]}" s3api list-objects-v2 --bucket "$B" --output json > out/v09-listing.json \
   || { echo "ERROR: bucket list failed" >&2; exit 1; }
 say "generating site -> $OUT  (CATALOG_ROOT=$CATALOG_ROOT)"
-python3 scripts/make-s3-index.py "$OUT" < out/v09-listing.json
+python3 scripts/make-s3-index.py "$OUT" < out/v09-listing.json \
+  || { echo "ERROR: site generation failed — nothing deployed" >&2; exit 1; }
 say "rendering per-category ratio figures"
 python3 scripts/make-ratio-plots.py "$OUT" || say "WARN ratio plots skipped (matplotlib unavailable?)"
 

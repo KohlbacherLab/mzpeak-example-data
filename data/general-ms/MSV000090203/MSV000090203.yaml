@@ -114,3 +114,5 @@ convert:
   # fails on this .d: "MSScan.xsd missing ScanRecordType / SpectrumParamsType". Until that parser
   # bug is fixed, reproduce via the msconvert profile mzML -> flight-time grid recovery lane.
   flags: --via-msconvert --tof-grid auto
+raw_bytes: 1374452823
+unit: "FM_01_Pos.d"

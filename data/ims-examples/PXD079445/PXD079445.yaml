@@ -1,10 +1,12 @@
 id: PXD079445
 tile: ims-examples
 title: 'Orbitrap Exploris 480 + FAIMS · sarcoma EV DIA'
-description: 'Thermo Orbitrap Exploris 480 with a <b>FAIMS</b> interface (compensation-voltage stepping) — DIA proteomics of <b>extracellular vesicles</b> from primary-tumour, recurrence and metastasis sarcoma patient-derived cultures (<i>Homo sapiens</i>). 1.4 GB raw → 0.5 GB mzPeak. PRIDE PXD079445.'
+description: 'Thermo Orbitrap Exploris 480 with a <b>FAIMS</b> interface (compensation-voltage stepping) — DIA proteomics of <b>extracellular vesicles</b> from primary-tumour, recurrence and metastasis sarcoma patient-derived cultures (<i>Homo sapiens</i>). PRIDE PXD079445.'
 files:
 - url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD079445/240617_SAR186_A1_EVs.raw
   path: 240617_SAR186_A1_EVs.raw
   bytes: 1370476595
 # mzML size from convert.input (mzpeak-convert --to mzml); file NOT stored on S3.
 mzml_bytes: 1698396059
+raw_bytes: 1370476595
+unit: "240617_SAR186_A1_EVs.raw"

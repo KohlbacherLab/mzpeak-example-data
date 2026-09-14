@@ -23,13 +23,13 @@ ms-imaging.org Example 1 (Schramm et al. 2012) · canonical 3×3-pixel <b>contin
 ms-imaging.org Example 1 (Schramm et al. 2012) · canonical 3×3-pixel <b>processed</b> imzML.
 
 ### zenodo-18187395-GBM-multimodal
-Zenodo 18187395 · glioblastoma MALDI phenomics — the multi-optical case: H&amp;E whole-slide (.svs) + bright-field (.tif) per section.
+Zenodo 18187395 · glioblastoma MALDI phenomics — the multi-optical case: H&amp;E whole-slide (.svs) + bright-field (.tif) per section. CC-BY-4.0.
 
 ### zenodo-AP-SMALDI
 Zenodo 10084132 · AP-SMALDI mouse urinary bladder (same specimen as PXD001283, re-deposited).
 
 ### zenodo-DESI
-Zenodo 10084132 · DESI imaging of colorectal-adenoma tissue (7 sections / cores).
+Zenodo 10084132 · DESI imaging of colorectal-adenoma tissue — one section (cores 90, 100, 110, 120) of the seven in the deposit.
 
 ### zenodo-LA-ESI
 Zenodo 10084132 · laser-ablation ESI of an <i>Arabidopsis</i> leaf + pre-ablation optical image.

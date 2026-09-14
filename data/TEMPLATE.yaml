@@ -17,7 +17,7 @@ description: >
 files:                              # every file to retrieve; URL must DOWNLOAD the file
   - url: https://ftp.pride.ebi.ac.uk/pride/data/archive/YYYY/MM/PXD000000/run.raw
     path: run.raw                   # where it lands under the dataset folder
-    bytes: 0                        # optional: size in bytes, verified after download
+    bytes: 0                        # optional: size in bytes, verified after download (and before upload)
   # multi-file unit (e.g. SCIEX): list each part
   # - {url: https://.../run.wiff,      path: run.wiff}
   # - {url: https://.../run.wiff.scan, path: run.wiff.scan}
@@ -25,8 +25,17 @@ files:                              # every file to retrieve; URL must DOWNLOAD 
   # - {url: https://.../data.zip,      path: data.zip, unpack: zip}
 
 # convert: optional. Omit to convert with defaults (raw/mzML -> mzPeak).
-#   flags: extra mzpeak-convert flags (e.g. --via-msconvert for SCIEX/Agilent/Waters)
+#   flags: extra mzpeak-convert flags (e.g. --via-msconvert for SCIEX/Agilent/Waters); a file named by
+#          --sdrf, --image or --config is a conversion input and is published with the unit
 #   input: a specific unit to convert instead of auto-detect
-#   skip:  true to keep the raw as-is and NOT convert
+#   skip:  true to keep the raw as-is and NOT convert (nothing is then published or pruned for it)
 convert:
   flags: --via-msconvert
+
+# recorded by the scripts, not hand-edited:
+#   unit:       for an auto dataset, the input its mzPeak was made from (convert-dataset.py). It stays the
+#               unit even if a same-named mzML arrives beside it later; set convert.input to change it.
+#   raw_bytes:  uncompressed size of the converted unit (convert-dataset.py) -- the raw the index page
+#               measures the mzPeak against, not the deposit archive it came in
+#   mzml_bytes: size of an mzML of that unit -- one mzpeak-convert --to mzml wrote (measure-mzml.py), or
+#               the deposit's own mzML, noted in a comment; the mzML itself is not stored on the bucket
