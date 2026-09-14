@@ -55,24 +55,23 @@ def main(outdir):
     plt.rcParams["font.family"] = "DejaVu Sans"
     written = []
     for slug, items in cats.items():
-        mid_label = MIDDLE_LABEL.get(slug, "mzML")
-        full = [(d, raw, m, p) for d, raw, m, p in items if m > 0]
-        if len(full) >= 2:
-            use = full
-            tiers = [("Raw", None),
-                     (mid_label, [100.0 * m / raw for _, raw, m, _ in use]),
-                     ("mzPeak", [100.0 * p / raw for _, raw, _, p in use])]
-        else:
-            use = items
-            tiers = [("Raw", None), ("mzPeak", [100.0 * p / raw for _, raw, _, p in use])]
-        if len(use) < 2:
+        if len(items) < 2:
             continue
+        mid_label = MIDDLE_LABEL.get(slug, "mzML")
+        full = [(d, raw, m, p) for d, raw, m, p in items if m > 0]   # subset that ALSO has a mzML
+        n = len(items)
+        # mzPeak bar covers EVERY qualifying dataset; the mzML bar only the subset that has mzML (its
+        # own n) — otherwise adding a mzML size to a couple of datasets would drop all the mzPeak-only
+        # ones from the plot. Each tier carries its own n, shown on the x-label.
+        tiers = [("Raw", n, None)]
+        if len(full) >= 2:
+            tiers.append((mid_label, len(full), [100.0 * m / raw for _, raw, m, _ in full]))
+        tiers.append(("mzPeak", n, [100.0 * p / raw for _, raw, _, p in items]))
 
         color = ACCENT.get(slug, "#444444")
-        n = len(use)
         xs = list(range(len(tiers)))
-        means = [100.0 if v is None else float(np.mean(v)) for _, v in tiers]
-        labels = [name for name, _ in tiers]
+        means = [100.0 if v is None else float(np.mean(v)) for _, _, v in tiers]
+        labels = [f"{name}\n(n={cnt})" for name, cnt, _ in tiers]
 
         fig, ax = plt.subplots(figsize=(4.6, 2.9))      # FIXED size for every category -> identical PNG dimensions
         bar_colors = ["#9aa0a6"] + [color] * (len(tiers) - 1)
@@ -81,21 +80,21 @@ def main(outdir):
             ax.bar([x], [mn], width=0.58, color=c, alpha=a, edgecolor=c, linewidth=1.1, zorder=2)
 
         rng = np.random.RandomState(0)
-        for x, (_, vals) in zip(xs, tiers):
+        for x, (_, _, vals) in zip(xs, tiers):
             if vals is None:
                 continue
             jit = rng.uniform(-0.16, 0.16, size=len(vals))
             ax.scatter(np.full(len(vals), x) + jit, vals, s=26, color=color,
                        edgecolor="black", linewidth=0.5, alpha=0.9, zorder=4)
 
-        top = max(120.0, max(means) * 1.12, max((max(v) for _, v in tiers if v), default=0) * 1.05)
+        top = max(120.0, max(means) * 1.12, max((max(v) for _, _, v in tiers if v), default=0) * 1.05)
         for x, mn in zip(xs, means):
             ax.annotate(f"{mn:.0f}%", (x, mn), xytext=(0, 3), textcoords="offset points",
                         ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#222222")
 
         ax.axhline(100.0, ls="--", lw=0.8, color="grey", zorder=0)
         ax.set_xticks(xs)
-        ax.set_xticklabels(labels, fontsize=8.5)
+        ax.set_xticklabels(labels, fontsize=8)
         ax.set_xlim(-0.6, len(tiers) - 0.4)
         ax.set_ylim(0, top)
         ax.tick_params(axis="y", labelsize=7.5)
@@ -104,7 +103,7 @@ def main(outdir):
 
         # fixed margins (NOT bbox_inches="tight") so every category PNG has IDENTICAL pixel dimensions
         # and therefore the same height when embedded side by side.
-        fig.subplots_adjust(left=0.135, right=0.965, top=0.865, bottom=0.115)
+        fig.subplots_adjust(left=0.135, right=0.965, top=0.865, bottom=0.17)
         out = os.path.join(outdir, f"{slug}-ratios.png")
         fig.savefig(out, dpi=150)
         plt.close(fig)
