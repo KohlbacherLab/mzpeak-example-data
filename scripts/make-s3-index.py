@@ -38,15 +38,14 @@ GITHUB = "https://github.com/kohlbacherlab/mzpeak-example-data"
 # `blurb` = short card text; `prov` = provenance paragraph shown on the subset page (archives/accessions).
 SUBSETS = OrderedDict([
     ("general-ms", dict(slug="general-ms", title="General MS Data", icon="\U0001F4C8", accent="#1558d6",
-        blurb="Non-imaging LC-/GC-MS instrument-vendor examples (Thermo, Bruker, SCIEX, Agilent, Shimadzu, "
-              "Waters) — each run's vendor raw (or its published mzML) converted to mzPeak.", imaging=False,
+        blurb="MS example data from a wide range of instruments and applications", imaging=False,
         prov="<b>Provenance.</b> Openly published runs from <b>PRIDE</b>, <b>MetaboLights</b>, <b>MassIVE</b> "
              "and <b>Zenodo</b> spanning 6 vendors and the major analyzer classes — Orbitrap, Q-TOF / UHR-QTOF, "
              "FT-ICR, pure ion trap, triple-quad (SRM/MRM), QqLIT, TIMS &amp; DTIMS ion mobility, DIA, and "
              "GC electron-ionization. Each dataset below names its accession and source publication.")),
     ("imzml-examples", dict(slug="imaging", title="Imaging MS (MSI)", icon="\U0001F52C", accent="#1a7f37",
-        blurb="Mass-spectrometry imaging — imzML datasets with per-pixel spatial coordinates and embedded "
-              "optical images, converted to the imaging mzPeak extension.", imaging=True,
+        blurb="MS imaging data from data sets converted from imzML containing embedded optical images and "
+              "related metadata.", imaging=True,
         prov="<b>Provenance.</b> PRIDE <b>PXD001283</b> — the AP-SMALDI mouse urinary-bladder reference "
              "(Römpp et al. 2010, <i>Angew. Chem.</i>); the Zenodo <b>10084132</b> MSI test suite "
              "(DESI colorectal adenoma · LA-ESI <i>Arabidopsis</i> leaf · AP-SMALDI bladder · LTP chilli); "
@@ -54,8 +53,7 @@ SUBSETS = OrderedDict([
              "+ bright-field per section); and the ms-imaging.org <b>Example 1</b> 3×3-pixel pairs "
              "(Schramm et al. 2012). All are openly licensed public deposits.")),
     ("sdrf-examples", dict(slug="sdrf", title="Study Design Embedding", icon="\U0001F9EC", accent="#8250df",
-        blurb="Proteomics &amp; metabolomics studies with an SDRF sample annotation — one run per study, "
-              "converted from mzML with the study SDRF embedded in the mzPeak.", imaging=False,
+        blurb="Data on a study's experimental design can be integrated, e.g., from an SDRF file.", imaging=False,
         prov="<b>Provenance.</b> HUPO-PSI / bigbio community-curated SDRF annotations over PRIDE "
              "(PXD009465 · PXD011799 · PXD014145 · PXD020187) and MetaboLights (MTBLS1129) studies — "
              "label-free plus TMT 6/10/11-plex isobaric designs. Each dataset holds one run's mzML, its mzPeak "
@@ -490,13 +488,13 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);bac
 
 /* content */
 .grid{display:grid;gap:16px;margin:28px 0 32px}
-.card{position:relative;display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;overflow:hidden;transition:transform .12s,box-shadow .12s,border-color .12s;color:var(--body)}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;overflow:hidden;transition:transform .12s,box-shadow .12s,border-color .12s;color:var(--body)}
 .card:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 10px 30px rgba(20,30,50,.10);border-color:var(--line-strong)}
 .card .stripe{position:absolute;left:0;top:0;bottom:0;width:4px}
 .card .ic{font-size:1.6rem}
 .card h3{margin:.5rem 0 .25rem;font-size:1.12rem;font-weight:600}
 .card p{color:var(--sec);font-size:13.5px;margin:.2rem 0 .8rem;line-height:1.5}
-.card .nums{display:flex;gap:.9rem;font-size:12.5px;color:var(--mut);flex-wrap:wrap}
+.card .nums{display:flex;gap:.9rem;font-size:12.5px;color:var(--mut);flex-wrap:wrap;margin-top:auto}
 .card .nums b{font-weight:600;color:var(--body)}
 .card .go{margin-top:.7rem;font-size:13px;font-weight:600}
 .lead{color:var(--sec);max-width:74ch;margin:1.2rem 0 .4rem;font-size:14px}
