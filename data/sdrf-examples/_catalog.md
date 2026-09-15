@@ -7,7 +7,7 @@ imaging: false
 order: 4
 ---
 
-Proteomics &amp; metabolomics studies with an SDRF sample annotation — one run per study, converted from mzML with the study SDRF embedded in the mzPeak.
+Data on a study's experimental design can be integrated, e.g., from an SDRF file.
 
 <b>Provenance.</b> HUPO-PSI / bigbio community-curated SDRF annotations over PRIDE (PXD009465 · PXD011799 · PXD014145 · PXD020187) and MetaboLights (MTBLS1129) studies — label-free plus TMT 6/10/11-plex isobaric designs. Each dataset holds one run's mzML, its mzPeak (carrying the study SDRF verbatim as <code>sample_metadata/sdrf.tsv</code>) and the SDRF table; the study's other runs and its vendor RAW stay at the named accession.
 

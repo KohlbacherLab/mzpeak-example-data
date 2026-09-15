@@ -1,0 +1,586 @@
+# s3://v09 — objects no conversion used, deleted by sync-s3.sh --prune (bucket versioning is off)
+# bytes	key
+4445	general-ms/README.md
+3379	imzml-examples/README.md
+980	sdrf-examples/README.md
+3704	general-ms/MSV000092457/MSV000092457.yaml
+0	general-ms/MSV000092457/_t19.log
+415758927	general-ms/PXD018751/XinjiangecotyperootRAW.zip
+331438	general-ms/PXD022801/IPX0002633002_D-239.mzpeak
+835584	general-ms/PXD022801/IPX0002633002_D-239.wiff
+135748	general-ms/PXD022801/IPX0002633002_D-239.wiff.scan
+986112022	general-ms/PXD059353/TD.zip
+992	general-ms/agilent-6490-triplequad/README.md
+980	general-ms/agilent-8890-gc-ei/README.md
+1206	general-ms/agilent-qtof/README.md
+1248	general-ms/bruker-impact-ii-qtof/README.md
+540	general-ms/bruker-microtof-q2/README.md
+732	general-ms/bruker-timstof-pro/README.md
+1453824675	general-ms/bruker-timstof-pro/SBA415.mzML
+2268090	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/column_setpoint.txt
+2268093	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/column_temperature.txt
+69991	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/execution-log_2026-04-08_01-43-11-AM.txt
+809738	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/flowsensor-a_flow.txt
+1332703	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/flowsensor-b_flow.txt
+470070	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/pump-a_pressure.txt
+2210619	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/pump-a_speed.txt
+227415	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/pump-a_temperature.txt
+274768	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/pump-a_volume.txt
+417662	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/pump-b_pressure.txt
+1970408	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/pump-b_speed.txt
+227415	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/pump-b_temperature.txt
+272168	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/pump-b_volume.txt
+223803	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/sample-tray_temperature.txt
+1948108	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/setflow-a_setflow.txt
+1948108	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/setflow-b_setflow.txt
+2238846	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/solvent-a_composition.txt
+2217319	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/solvent-b_composition.txt
+2323	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/system-info_2026-04-08_01-43-11-AM.txt
+287615	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/system_activity.txt
+2310101	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/valve-a_angle.txt
+2324795	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/valve-b_angle.txt
+227481	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/valve-i_angle.txt
+232746	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/2026-04-08_01-43-12_Two-column-separation/valve-t_angle.txt
+3103	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/InstrumentSetup.isset
+2696	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/Maldi.method
+1347	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/backup-2026-04-08.m/Maldi.method
+24576	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/backup-2026-04-08.m/diaSettings.diasqlite
+36991	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/backup-2026-04-08.m/hystar.method
+192651	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/backup-2026-04-08.m/microTOFQImpacTemAcquisition.method
+36864	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/backup-2026-04-08.m/prmSettings.prmsqlite
+933	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/backup-2026-04-08.m/submethods.xml
+1347	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/backup-2026-04-08_1.m/Maldi.method
+24576	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/backup-2026-04-08_1.m/diaSettings.diasqlite
+36991	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/backup-2026-04-08_1.m/hystar.method
+198229	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/backup-2026-04-08_1.m/microTOFQImpacTemAcquisition.method
+36864	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/backup-2026-04-08_1.m/prmSettings.prmsqlite
+939	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/backup-2026-04-08_1.m/submethods.xml
+156	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/desktop.ini
+24576	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/diaSettings.diasqlite
+36991	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/hystar.method
+196675	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/microTOFQImpacTemAcquisition.method
+45056	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/prmSettings.prmsqlite
+1001	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/submethods.xml
+4096	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/8271.m/synchroSettings.syncsqlite
+113324	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/HyStarMetadata.xml
+4908	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/SampleInfo.xml
+205651968	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/analysis.tdf
+1972764672	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/analysis.tdf_bin
+131072	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/chromatography-data-pre.sqlite
+1454080	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/chromatography-data.sqlite
+140	general-ms/bruker-timstof-pro/raw/SBA415_Try.d/SBA415(1) Try_Slot1-2_1_8271.d/desktop.ini
+113833	general-ms/sciex-qtrap-6500/En_PPY.mzpeak
+28483584	general-ms/sciex-qtrap-6500/En_PPY.wiff
+2475148	general-ms/sciex-qtrap-6500/En_PPY.wiff.scan
+1004	general-ms/sciex-qtrap-6500/README.md
+453	general-ms/sciex-tripletof-6600/README.md
+37906944	general-ms/shimadzu-lcms-9030-qtof/Blind_P1_pos_012.mzML
+850	general-ms/shimadzu-lcms-9030-qtof/README.md
+617171864	general-ms/thermo-fusion-lumos/01_CPTAC_TMTS1-NCI7_P_JHUZ_20170509_LUMOS.mzML
+575	general-ms/thermo-fusion-lumos/README.md
+966	general-ms/thermo-ltq-ft-ultra-fticr/README.md
+31641068	general-ms/thermo-ltq-ft-ultra-fticr/mtab_BIOS_CRAM1620_1_072617_34.mzML
+639	general-ms/thermo-ltq-orbitrap-velos/README.md
+450032788	general-ms/thermo-ltq-orbitrap-velos/TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML
+181980315	general-ms/thermo-ltq-xl-iontrap/2013_30_Amrutha_050713_1.mzML
+942	general-ms/thermo-ltq-xl-iontrap/README.md
+9057318473	general-ms/thermo-orbitrap-astral/20240912_WFB_exp01_magnet_5_0.raw
+783	general-ms/thermo-orbitrap-astral/README.md
+520	general-ms/thermo-qexactive-plus/README.md
+903	general-ms/waters-xevo-g2s-qtof/README.md
+1537303300	ims-examples/PXD059079/FAIMS_Ascend_DIA_NCI7_Dilution.zip
+18180509414	ims-examples/PXD059079/TimsTOF_HT_NCI7_Dilution.zip
+930	imzml-examples/PXD001283-HR2MSI-urinary-bladder/HR2MSImouseurinarybladderS096-results.csv
+1265	imzml-examples/PXD001283-HR2MSI-urinary-bladder/README.md
+846	imzml-examples/example1-continuous/README.md
+838	imzml-examples/example1-processed/README.md
+172633155	imzml-examples/zenodo-18187395-GBM-multimodal/24_Test_P15_r2/HE-XML/P1_patientset2_102524_104850_aperioID1010549.svs
+1426343	imzml-examples/zenodo-18187395-GBM-multimodal/24_Test_P15_r2/HE-XML/P1_patientset2_102524_104850_aperioID1010549.xml
+28016776	imzml-examples/zenodo-18187395-GBM-multimodal/24_Test_P15_r2/Optical/Patientset2_Rep2_0001.tif
+898916	imzml-examples/zenodo-18187395-GBM-multimodal/24_Test_P15_r2/TM/Test_P15_r2.xlsx
+28016776	imzml-examples/zenodo-18187395-GBM-multimodal/24_Test_P15_r2/imzml/Test_P15_r2.embedded-image_0000.tif
+172633155	imzml-examples/zenodo-18187395-GBM-multimodal/24_Test_P15_r2/imzml/Test_P15_r2.embedded-image_0001.svs
+54443992	imzml-examples/zenodo-18187395-GBM-multimodal/24_Test_P15_r2/imzml/Test_P15_r2.ibd
+6880543	imzml-examples/zenodo-18187395-GBM-multimodal/24_Test_P15_r2/imzml/Test_P15_r2.imzML
+2782	imzml-examples/zenodo-18187395-GBM-multimodal/README.md
+1185	imzml-examples/zenodo-AP-SMALDI/README.md
+930	imzml-examples/zenodo-AP-SMALDI/imzML_AP_SMALDI/HR2MSImouseurinarybladderS096-results.csv
+1935	imzml-examples/zenodo-DESI/README.md
+330837	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/160TopL, 130TopR, 150BottomL, 140BottomR/130,140,150,160.jpg
+44981428	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/160TopL, 130TopR, 150BottomL, 140BottomR/160TopL,130TopR,150BottomL,140BottomR-centroid.ibd
+31615966	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/160TopL, 130TopR, 150BottomL, 140BottomR/160TopL,130TopR,150BottomL,140BottomR-centroid.imzML
+385596	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/200TopL, 170TopR, 190BottomL, 180BottomR/170,180,190,200.jpg
+43947940	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/200TopL, 170TopR, 190BottomL, 180BottomR/200TopL, 170TopR, 190BottomL, 180BottomR-centroid.ibd
+27235773	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/200TopL, 170TopR, 190BottomL, 180BottomR/200TopL, 170TopR, 190BottomL, 180BottomR-centroid.imzML
+392371	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/240TopL, 210TopR, 230BottomL, 220BottomR/210,220,230,240.jpg
+68111608	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/240TopL, 210TopR, 230BottomL, 220BottomR/240TopL, 210TopR, 230BottomL, 220BottomR-centroid.ibd
+32798742	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/240TopL, 210TopR, 230BottomL, 220BottomR/240TopL, 210TopR, 230BottomL, 220BottomR-centroid.imzML
+396630	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/280TopL, 250TopR, 270BottomL, 260BottomR/250,260,270,280.jpg
+71420212	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/280TopL, 250TopR, 270BottomL, 260BottomR/280TopL, 250TopR, 270BottomL, 260BottomR-centroid.ibd
+32803926	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/280TopL, 250TopR, 270BottomL, 260BottomR/280TopL, 250TopR, 270BottomL, 260BottomR-centroid.imzML
+375033	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/40TopL,10TopR,30BottomL,20BottomR/10,20,30,40.jpg
+66051808	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/40TopL,10TopR,30BottomL,20BottomR/40TopL,10TopR,30BottomL,20BottomR-centroid.ibd
+29193361	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/40TopL,10TopR,30BottomL,20BottomR/40TopL,10TopR,30BottomL,20BottomR-centroid.imzML
+370923	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/80TopL, 50TopR, 70BottomL, 60BottomR/50,60,70,80.jpg
+69569296	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/80TopL, 50TopR, 70BottomL, 60BottomR/80TopL, 50TopR, 70BottomL, 60BottomR-centroid.ibd
+30526495	imzml-examples/zenodo-DESI/imzML_DESI/ColAd_Individual/80TopL, 50TopR, 70BottomL, 60BottomR/80TopL, 50TopR, 70BottomL, 60BottomR-centroid.imzML
+1031	imzml-examples/zenodo-LA-ESI/README.md
+2926	imzml-examples/zenodo-LTP/README.md
+295479	imzml-examples/zenodo-LTP/imzML_LTP/130704_IMGCHJ2.jpg
+11612702	imzml-examples/zenodo-LTP/imzML_LTP/ltpmsi-chilli.imzML.orig-published-checksum
+85801170	sdrf-examples/MTBLS1129/mzml/QC01.mzML
+85801749	sdrf-examples/MTBLS1129/mzml/QC02.mzML
+85558321	sdrf-examples/MTBLS1129/mzml/QC03.mzML
+85278804	sdrf-examples/MTBLS1129/mzml/QC04.mzML
+84740855	sdrf-examples/MTBLS1129/mzml/QC05.mzML
+85669787	sdrf-examples/MTBLS1129/mzml/QC06.mzML
+85993270	sdrf-examples/MTBLS1129/mzml/QC07.mzML
+85763149	sdrf-examples/MTBLS1129/mzml/QC08.mzML
+85484388	sdrf-examples/MTBLS1129/mzml/QC09.mzML
+86002933	sdrf-examples/MTBLS1129/mzml/QC10.mzML
+85613481	sdrf-examples/MTBLS1129/mzml/QC11.mzML
+86870094	sdrf-examples/MTBLS1129/mzml/QC12.mzML
+86688914	sdrf-examples/MTBLS1129/mzml/QC13.mzML
+86805616	sdrf-examples/MTBLS1129/mzml/QC14.mzML
+86685068	sdrf-examples/MTBLS1129/mzml/QC15.mzML
+86739037	sdrf-examples/MTBLS1129/mzml/QC16.mzML
+86423364	sdrf-examples/MTBLS1129/mzml/QC17.mzML
+86783932	sdrf-examples/MTBLS1129/mzml/QC18.mzML
+86939456	sdrf-examples/MTBLS1129/mzml/QC19.mzML
+87118127	sdrf-examples/MTBLS1129/mzml/QC20.mzML
+87087567	sdrf-examples/MTBLS1129/mzml/QC21.mzML
+87436098	sdrf-examples/MTBLS1129/mzml/QC22.mzML
+87172735	sdrf-examples/MTBLS1129/mzml/QC23.mzML
+87390558	sdrf-examples/MTBLS1129/mzml/QC24.mzML
+87207284	sdrf-examples/MTBLS1129/mzml/QC25.mzML
+87340140	sdrf-examples/MTBLS1129/mzml/QC26.mzML
+87948846	sdrf-examples/MTBLS1129/mzml/QC27.mzML
+86521055	sdrf-examples/MTBLS1129/mzml/QC28.mzML
+85138287	sdrf-examples/MTBLS1129/mzml/menLCCstage1_1122.mzML
+85737053	sdrf-examples/MTBLS1129/mzml/menLCCstage1_1532.mzML
+86016412	sdrf-examples/MTBLS1129/mzml/menLCCstage1_1941.mzML
+86317515	sdrf-examples/MTBLS1129/mzml/menLCCstage1_1969.mzML
+86383864	sdrf-examples/MTBLS1129/mzml/menLCCstage1_2516.mzML
+85333354	sdrf-examples/MTBLS1129/mzml/menLCCstage1_26.mzML
+87096223	sdrf-examples/MTBLS1129/mzml/menLCCstage1_2634.mzML
+85063545	sdrf-examples/MTBLS1129/mzml/menLCCstage1_270.mzML
+85148492	sdrf-examples/MTBLS1129/mzml/menLCCstage1_507.mzML
+85634012	sdrf-examples/MTBLS1129/mzml/menLCCstage1_543.mzML
+85516961	sdrf-examples/MTBLS1129/mzml/menLCCstage1_614.mzML
+85751954	sdrf-examples/MTBLS1129/mzml/menLCCstage1_679.mzML
+85516219	sdrf-examples/MTBLS1129/mzml/menLCCstage1_688.mzML
+85458416	sdrf-examples/MTBLS1129/mzml/menLCCstage1_699.mzML
+85412732	sdrf-examples/MTBLS1129/mzml/menLCCstage1_755.mzML
+85734969	sdrf-examples/MTBLS1129/mzml/menLCCstage2_1011.mzML
+85540221	sdrf-examples/MTBLS1129/mzml/menLCCstage2_1063.mzML
+86262075	sdrf-examples/MTBLS1129/mzml/menLCCstage2_1333.mzML
+84570377	sdrf-examples/MTBLS1129/mzml/menLCCstage2_134.mzML
+86422176	sdrf-examples/MTBLS1129/mzml/menLCCstage2_1374.mzML
+86648860	sdrf-examples/MTBLS1129/mzml/menLCCstage2_1402.mzML
+86146998	sdrf-examples/MTBLS1129/mzml/menLCCstage2_1415.mzML
+85940869	sdrf-examples/MTBLS1129/mzml/menLCCstage2_1723.mzML
+86018144	sdrf-examples/MTBLS1129/mzml/menLCCstage2_1788.mzML
+84983127	sdrf-examples/MTBLS1129/mzml/menLCCstage2_181.mzML
+86150141	sdrf-examples/MTBLS1129/mzml/menLCCstage2_1894.mzML
+84833923	sdrf-examples/MTBLS1129/mzml/menLCCstage2_203.mzML
+86160518	sdrf-examples/MTBLS1129/mzml/menLCCstage2_2070.mzML
+86638505	sdrf-examples/MTBLS1129/mzml/menLCCstage2_2247.mzML
+85647801	sdrf-examples/MTBLS1129/mzml/menLCCstage2_240.mzML
+86601615	sdrf-examples/MTBLS1129/mzml/menLCCstage2_2421.mzML
+85414314	sdrf-examples/MTBLS1129/mzml/menLCCstage2_373.mzML
+85534973	sdrf-examples/MTBLS1129/mzml/menLCCstage2_525.mzML
+85230279	sdrf-examples/MTBLS1129/mzml/menLCCstage2_531.mzML
+85952123	sdrf-examples/MTBLS1129/mzml/menLCCstage2_625.mzML
+85129364	sdrf-examples/MTBLS1129/mzml/menLCCstage2_714.mzML
+84960492	sdrf-examples/MTBLS1129/mzml/menLCCstage2_868.mzML
+84906091	sdrf-examples/MTBLS1129/mzml/menLCCstage2_893.mzML
+85670300	sdrf-examples/MTBLS1129/mzml/menLCCstage2_971.mzML
+84952251	sdrf-examples/MTBLS1129/mzml/menLCCstage3_1030.mzML
+85234380	sdrf-examples/MTBLS1129/mzml/menLCCstage3_1042.mzML
+85392061	sdrf-examples/MTBLS1129/mzml/menLCCstage3_1638.mzML
+86423897	sdrf-examples/MTBLS1129/mzml/menLCCstage3_1709.mzML
+86316954	sdrf-examples/MTBLS1129/mzml/menLCCstage3_2124.mzML
+85918691	sdrf-examples/MTBLS1129/mzml/menLCCstage3_229.mzML
+86136349	sdrf-examples/MTBLS1129/mzml/menLCCstage3_2297.mzML
+86334940	sdrf-examples/MTBLS1129/mzml/menLCCstage3_2559.mzML
+85945290	sdrf-examples/MTBLS1129/mzml/menLCCstage3_258.mzML
+85837274	sdrf-examples/MTBLS1129/mzml/menLCCstage3_537.mzML
+85762540	sdrf-examples/MTBLS1129/mzml/menLCCstage3_664.mzML
+85348420	sdrf-examples/MTBLS1129/mzml/menLCCstage3_67.mzML
+85457439	sdrf-examples/MTBLS1129/mzml/menLCCstage3_717.mzML
+85792664	sdrf-examples/MTBLS1129/mzml/menLCCstage3_988.mzML
+86479301	sdrf-examples/MTBLS1129/mzml/menRCCstage1_1266.mzML
+87383902	sdrf-examples/MTBLS1129/mzml/menRCCstage1_1475.mzML
+86005953	sdrf-examples/MTBLS1129/mzml/menRCCstage1_1528.mzML
+86248065	sdrf-examples/MTBLS1129/mzml/menRCCstage1_1543.mzML
+86131600	sdrf-examples/MTBLS1129/mzml/menRCCstage1_1902.mzML
+86420674	sdrf-examples/MTBLS1129/mzml/menRCCstage1_2034.mzML
+86637201	sdrf-examples/MTBLS1129/mzml/menRCCstage1_2163.mzML
+86574918	sdrf-examples/MTBLS1129/mzml/menRCCstage1_2554.mzML
+87416222	sdrf-examples/MTBLS1129/mzml/menRCCstage1_2622.mzML
+85700767	sdrf-examples/MTBLS1129/mzml/menRCCstage1_47.mzML
+85468358	sdrf-examples/MTBLS1129/mzml/menRCCstage2_113.mzML
+86335268	sdrf-examples/MTBLS1129/mzml/menRCCstage2_1193.mzML
+86267692	sdrf-examples/MTBLS1129/mzml/menRCCstage2_1278.mzML
+85149964	sdrf-examples/MTBLS1129/mzml/menRCCstage2_130.mzML
+86324432	sdrf-examples/MTBLS1129/mzml/menRCCstage2_1331.mzML
+86720557	sdrf-examples/MTBLS1129/mzml/menRCCstage2_1379.mzML
+86255267	sdrf-examples/MTBLS1129/mzml/menRCCstage2_1452.mzML
+85814118	sdrf-examples/MTBLS1129/mzml/menRCCstage2_1501.mzML
+86111768	sdrf-examples/MTBLS1129/mzml/menRCCstage2_2041.mzML
+85521158	sdrf-examples/MTBLS1129/mzml/menRCCstage2_2054.mzML
+86231012	sdrf-examples/MTBLS1129/mzml/menRCCstage2_2408.mzML
+86326944	sdrf-examples/MTBLS1129/mzml/menRCCstage2_2498.mzML
+86301372	sdrf-examples/MTBLS1129/mzml/menRCCstage2_2520.mzML
+86280053	sdrf-examples/MTBLS1129/mzml/menRCCstage2_2551.mzML
+87022368	sdrf-examples/MTBLS1129/mzml/menRCCstage2_2662.mzML
+87102271	sdrf-examples/MTBLS1129/mzml/menRCCstage2_2683.mzML
+84903063	sdrf-examples/MTBLS1129/mzml/menRCCstage2_329.mzML
+85202534	sdrf-examples/MTBLS1129/mzml/menRCCstage2_534.mzML
+85208510	sdrf-examples/MTBLS1129/mzml/menRCCstage2_797.mzML
+85084801	sdrf-examples/MTBLS1129/mzml/menRCCstage2_810.mzML
+84764140	sdrf-examples/MTBLS1129/mzml/menRCCstage2_885.mzML
+85633713	sdrf-examples/MTBLS1129/mzml/menRCCstage2_981.mzML
+85371848	sdrf-examples/MTBLS1129/mzml/menRCCstage2_991.mzML
+85206796	sdrf-examples/MTBLS1129/mzml/menRCCstage3_102.mzML
+86252959	sdrf-examples/MTBLS1129/mzml/menRCCstage3_1369.mzML
+85821264	sdrf-examples/MTBLS1129/mzml/menRCCstage3_1737.mzML
+85734996	sdrf-examples/MTBLS1129/mzml/menRCCstage3_1749.mzML
+85086486	sdrf-examples/MTBLS1129/mzml/menRCCstage3_1831.mzML
+86257679	sdrf-examples/MTBLS1129/mzml/menRCCstage3_1877.mzML
+85539301	sdrf-examples/MTBLS1129/mzml/menRCCstage3_1960.mzML
+86069428	sdrf-examples/MTBLS1129/mzml/menRCCstage3_1997.mzML
+86652916	sdrf-examples/MTBLS1129/mzml/menRCCstage3_2113.mzML
+86661482	sdrf-examples/MTBLS1129/mzml/menRCCstage3_2223.mzML
+86605209	sdrf-examples/MTBLS1129/mzml/menRCCstage3_2270.mzML
+84992204	sdrf-examples/MTBLS1129/mzml/menRCCstage3_326.mzML
+85823556	sdrf-examples/MTBLS1129/mzml/menRCCstage3_546.mzML
+85573727	sdrf-examples/MTBLS1129/mzml/menRCCstage3_605.mzML
+85170074	sdrf-examples/MTBLS1129/mzml/menRCCstage3_667.mzML
+85509228	sdrf-examples/MTBLS1129/mzml/men_normal_166.mzML
+86476181	sdrf-examples/MTBLS1129/mzml/men_normal_2332.mzML
+86292777	sdrf-examples/MTBLS1129/mzml/men_normal_2357.mzML
+86828528	sdrf-examples/MTBLS1129/mzml/men_normal_2371.mzML
+86626220	sdrf-examples/MTBLS1129/mzml/men_normal_2407.mzML
+86640018	sdrf-examples/MTBLS1129/mzml/men_normal_2409.mzML
+86575929	sdrf-examples/MTBLS1129/mzml/men_normal_2422.mzML
+86704784	sdrf-examples/MTBLS1129/mzml/men_normal_2424.mzML
+87327605	sdrf-examples/MTBLS1129/mzml/men_normal_2480.mzML
+86256423	sdrf-examples/MTBLS1129/mzml/men_normal_2518.mzML
+86451767	sdrf-examples/MTBLS1129/mzml/men_normal_2521.mzML
+86616962	sdrf-examples/MTBLS1129/mzml/men_normal_2560.mzML
+87108338	sdrf-examples/MTBLS1129/mzml/men_normal_2569.mzML
+87261199	sdrf-examples/MTBLS1129/mzml/men_normal_2612.mzML
+86922184	sdrf-examples/MTBLS1129/mzml/men_normal_2627.mzML
+87181069	sdrf-examples/MTBLS1129/mzml/men_normal_2632.mzML
+87007865	sdrf-examples/MTBLS1129/mzml/men_normal_2659.mzML
+86715325	sdrf-examples/MTBLS1129/mzml/men_normal_2663.mzML
+87363394	sdrf-examples/MTBLS1129/mzml/men_normal_2665.mzML
+87395341	sdrf-examples/MTBLS1129/mzml/men_normal_2673.mzML
+87446170	sdrf-examples/MTBLS1129/mzml/men_normal_2676.mzML
+87110254	sdrf-examples/MTBLS1129/mzml/men_normal_2691.mzML
+86898409	sdrf-examples/MTBLS1129/mzml/men_normal_2700.mzML
+84422036	sdrf-examples/MTBLS1129/mzml/men_normal_363.mzML
+84691587	sdrf-examples/MTBLS1129/mzml/men_normal_374.mzML
+85403747	sdrf-examples/MTBLS1129/mzml/men_normal_50.mzML
+85229609	sdrf-examples/MTBLS1129/mzml/men_normal_6.mzML
+26857	sdrf-examples/MTBLS1129/mzml/urls.txt
+85472314	sdrf-examples/MTBLS1129/mzml/womenLCCstage1_1037.mzML
+85177480	sdrf-examples/MTBLS1129/mzml/womenLCCstage1_110.mzML
+86293534	sdrf-examples/MTBLS1129/mzml/womenLCCstage1_1221.mzML
+86259189	sdrf-examples/MTBLS1129/mzml/womenLCCstage1_1313.mzML
+85975573	sdrf-examples/MTBLS1129/mzml/womenLCCstage1_1591.mzML
+85488323	sdrf-examples/MTBLS1129/mzml/womenLCCstage1_1858.mzML
+86211442	sdrf-examples/MTBLS1129/mzml/womenLCCstage1_2261.mzML
+85576715	sdrf-examples/MTBLS1129/mzml/womenLCCstage1_488.mzML
+85516080	sdrf-examples/MTBLS1129/mzml/womenLCCstage1_577.mzML
+85353586	sdrf-examples/MTBLS1129/mzml/womenLCCstage1_743.mzML
+85892918	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_1026.mzML
+85643842	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_1029.mzML
+86341803	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_1310.mzML
+86568710	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_1407.mzML
+86730140	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_1427.mzML
+84869477	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_146.mzML
+86763310	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_1601.mzML
+85611635	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_20.mzML
+86885261	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_2151.mzML
+84948907	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_276.mzML
+85170353	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_434.mzML
+85330516	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_468.mzML
+85417731	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_504.mzML
+85957468	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_574.mzML
+85875138	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_581.mzML
+85478444	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_618.mzML
+85092322	sdrf-examples/MTBLS1129/mzml/womenLCCstage2_95.mzML
+84993007	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_1097.mzML
+86775610	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_1404.mzML
+86383199	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_1440.mzML
+86060316	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_1631.mzML
+86168217	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_1783.mzML
+85336254	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_189.mzML
+85920258	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_1890.mzML
+85656877	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_2105.mzML
+86834555	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_2291.mzML
+85144971	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_23.mzML
+87185530	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_2594.mzML
+85761290	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_439.mzML
+85089734	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_515.mzML
+85406700	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_522.mzML
+85457820	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_734.mzML
+85404784	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_888.mzML
+85271042	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_903.mzML
+85810189	sdrf-examples/MTBLS1129/mzml/womenLCCstage3_938.mzML
+85960255	sdrf-examples/MTBLS1129/mzml/womenRCCstage1_1617.mzML
+86435591	sdrf-examples/MTBLS1129/mzml/womenRCCstage1_1963.mzML
+86664109	sdrf-examples/MTBLS1129/mzml/womenRCCstage1_2038.mzML
+86344590	sdrf-examples/MTBLS1129/mzml/womenRCCstage1_2202.mzML
+86595652	sdrf-examples/MTBLS1129/mzml/womenRCCstage1_2235.mzML
+86317500	sdrf-examples/MTBLS1129/mzml/womenRCCstage1_2258.mzML
+88087998	sdrf-examples/MTBLS1129/mzml/womenRCCstage1_2600.mzML
+87350083	sdrf-examples/MTBLS1129/mzml/womenRCCstage1_2668.mzML
+85694163	sdrf-examples/MTBLS1129/mzml/womenRCCstage1_491.mzML
+85133065	sdrf-examples/MTBLS1129/mzml/womenRCCstage1_910.mzML
+86020655	sdrf-examples/MTBLS1129/mzml/womenRCCstage1_941.mzML
+85217426	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_1014.mzML
+85280889	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_1190.mzML
+85988903	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_1196.mzML
+86815318	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_1304.mzML
+86501662	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_1514.mzML
+86695989	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_1665.mzML
+86303171	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_1683.mzML
+86031262	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_1728.mzML
+85738633	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_1733.mzML
+86132826	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_1846.mzML
+85628936	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_1937.mzML
+86398760	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_1987.mzML
+86095073	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_2066.mzML
+86972273	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_2479.mzML
+85252565	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_261.mzML
+87060220	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_2654.mzML
+84448851	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_315.mzML
+84476642	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_419.mzML
+85229376	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_64.mzML
+85270097	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_830.mzML
+84426182	sdrf-examples/MTBLS1129/mzml/womenRCCstage2_896.mzML
+85930460	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_1224.mzML
+86524091	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_1237.mzML
+86499333	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_1316.mzML
+86407496	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_1327.mzML
+86103511	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_1363.mzML
+86338910	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_1455.mzML
+85187719	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_149.mzML
+86720581	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_1855.mzML
+86010434	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_1924.mzML
+86509351	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_2208.mzML
+86184331	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_2244.mzML
+86446303	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_2303.mzML
+86307745	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_2494.mzML
+84769116	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_289.mzML
+85710362	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_721.mzML
+85863236	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_955.mzML
+85919167	sdrf-examples/MTBLS1129/mzml/womenRCCstage3_958.mzML
+85992356	sdrf-examples/MTBLS1129/mzml/womenRCCstage_1216.mzML
+85280737	sdrf-examples/MTBLS1129/mzml/women_normal_11.mzML
+86253400	sdrf-examples/MTBLS1129/mzml/women_normal_2316.mzML
+86268324	sdrf-examples/MTBLS1129/mzml/women_normal_2478.mzML
+86450446	sdrf-examples/MTBLS1129/mzml/women_normal_2495.mzML
+86658687	sdrf-examples/MTBLS1129/mzml/women_normal_2550.mzML
+85115432	sdrf-examples/MTBLS1129/mzml/women_normal_264.mzML
+86833843	sdrf-examples/MTBLS1129/mzml/women_normal_2655.mzML
+87457086	sdrf-examples/MTBLS1129/mzml/women_normal_2670.mzML
+87142874	sdrf-examples/MTBLS1129/mzml/women_normal_2705.mzML
+85273688	sdrf-examples/MTBLS1129/mzml/women_normal_4.mzML
+85204480	sdrf-examples/MTBLS1129/mzml/women_normal_834.mzML
+85438758	sdrf-examples/MTBLS1129/mzml/women_normal_9.mzML
+85801170	sdrf-examples/MTBLS1129/raw/QC01.mzML
+85333354	sdrf-examples/MTBLS1129/raw/menLCCstage1_26.mzML
+85273688	sdrf-examples/MTBLS1129/raw/women_normal_4.mzML
+13395	sdrf-examples/MTBLS5358/a_MTBLS5358_GC-MS_positive__metabolite_profiling.txt
+11254	sdrf-examples/MTBLS5358/i_Investigation.txt
+65605834	sdrf-examples/MTBLS5358/mzml/CTR-1.mzML
+65625194	sdrf-examples/MTBLS5358/mzml/CTR-2.mzML
+65559081	sdrf-examples/MTBLS5358/mzml/CTR-3.mzML
+65567096	sdrf-examples/MTBLS5358/mzml/CTR-4.mzML
+65251206	sdrf-examples/MTBLS5358/mzml/CTR-5.mzML
+65503208	sdrf-examples/MTBLS5358/mzml/G-1.mzML
+65686256	sdrf-examples/MTBLS5358/mzml/G-2.mzML
+65679911	sdrf-examples/MTBLS5358/mzml/G-3.mzML
+65661610	sdrf-examples/MTBLS5358/mzml/G-4.mzML
+65619314	sdrf-examples/MTBLS5358/mzml/G-5.mzML
+65642216	sdrf-examples/MTBLS5358/mzml/G-Era-1.mzML
+65582129	sdrf-examples/MTBLS5358/mzml/G-Era-2.mzML
+65413726	sdrf-examples/MTBLS5358/mzml/G-Era-3.mzML
+65690474	sdrf-examples/MTBLS5358/mzml/G-Era-4.mzML
+65630380	sdrf-examples/MTBLS5358/mzml/G-Era-5.mzML
+65557723	sdrf-examples/MTBLS5358/mzml/QC-1.mzML
+65542105	sdrf-examples/MTBLS5358/mzml/QC-2.mzML
+65610041	sdrf-examples/MTBLS5358/mzml/QC-3.mzML
+65624898	sdrf-examples/MTBLS5358/mzml/QC-4.mzML
+0	sdrf-examples/MTBLS5358/mzml/urls.txt
+34305115	sdrf-examples/MTBLS5358/raw/CTR-1.raw
+34322464	sdrf-examples/MTBLS5358/raw/CTR-2.raw
+34288571	sdrf-examples/MTBLS5358/raw/CTR-3.raw
+34309133	sdrf-examples/MTBLS5358/raw/CTR-4.raw
+34077507	sdrf-examples/MTBLS5358/raw/CTR-5.raw
+34262342	sdrf-examples/MTBLS5358/raw/G-1.raw
+34335399	sdrf-examples/MTBLS5358/raw/G-2.raw
+34329114	sdrf-examples/MTBLS5358/raw/G-3.raw
+34323861	sdrf-examples/MTBLS5358/raw/G-4.raw
+34323626	sdrf-examples/MTBLS5358/raw/G-5.raw
+34323124	sdrf-examples/MTBLS5358/raw/G-Era-1.raw
+34284431	sdrf-examples/MTBLS5358/raw/G-Era-2.raw
+34209984	sdrf-examples/MTBLS5358/raw/G-Era-3.raw
+34327427	sdrf-examples/MTBLS5358/raw/G-Era-4.raw
+34286808	sdrf-examples/MTBLS5358/raw/G-Era-5.raw
+34292732	sdrf-examples/MTBLS5358/raw/QC-1.raw
+34284259	sdrf-examples/MTBLS5358/raw/QC-2.raw
+34310923	sdrf-examples/MTBLS5358/raw/QC-3.raw
+34297064	sdrf-examples/MTBLS5358/raw/QC-4.raw
+1896	sdrf-examples/MTBLS5358/raw/urls.txt
+4994	sdrf-examples/MTBLS5358/s_MTBLS5358.txt
+182893267	sdrf-examples/PXD009465/mzml/t04175_EH_Malaria_WT_PK7_KO_Phos_SCX1.mzML
+174591916	sdrf-examples/PXD009465/mzml/t04177_EH_Malaria_WT_PK7_KO_Phos_SCX3.mzML
+182379790	sdrf-examples/PXD009465/mzml/t04178_EH_Malaria_WT_PK7_KO_Phos_SCX4.mzML
+178855777	sdrf-examples/PXD009465/mzml/t04179_EH_Malaria_WT_PK7_KO_Phos_SCX5.mzML
+186090989	sdrf-examples/PXD009465/mzml/t04181_EH_Malaria_WT_PK7_KO_Phos_SCX6.mzML
+199474725	sdrf-examples/PXD009465/mzml/t04182_EH_Malaria_WT_PK7_KO_Phos_SCX7.mzML
+187531171	sdrf-examples/PXD009465/mzml/t04183_EH_Malaria_WT_PK7_KO_Phos_SCX8.mzML
+186323219	sdrf-examples/PXD009465/mzml/t04184_EH_Malaria_WT_PK7_KO_Phos_SCX9.mzML
+243129956	sdrf-examples/PXD009465/mzml/t04185_EH_Malaria_WT_PK7_KO_Phos_SCX10.mzML
+0	sdrf-examples/PXD009465/mzml/urls.txt
+131122992	sdrf-examples/PXD009465/raw/t04175_EH_Malaria_WT_PK7_KO_Phos_SCX1.RAW
+139241320	sdrf-examples/PXD009465/raw/t04176_EH_Malaria_WT_PK7_KO_Phos_SCX2.RAW
+131665580	sdrf-examples/PXD009465/raw/t04177_EH_Malaria_WT_PK7_KO_Phos_SCX3.RAW
+141507210	sdrf-examples/PXD009465/raw/t04178_EH_Malaria_WT_PK7_KO_Phos_SCX4.RAW
+147988996	sdrf-examples/PXD009465/raw/t04179_EH_Malaria_WT_PK7_KO_Phos_SCX5.RAW
+164626492	sdrf-examples/PXD009465/raw/t04181_EH_Malaria_WT_PK7_KO_Phos_SCX6.RAW
+159277072	sdrf-examples/PXD009465/raw/t04182_EH_Malaria_WT_PK7_KO_Phos_SCX7.RAW
+160153934	sdrf-examples/PXD009465/raw/t04183_EH_Malaria_WT_PK7_KO_Phos_SCX8.RAW
+147029318	sdrf-examples/PXD009465/raw/t04184_EH_Malaria_WT_PK7_KO_Phos_SCX9.RAW
+227766812	sdrf-examples/PXD009465/raw/t04185_EH_Malaria_WT_PK7_KO_Phos_SCX10.RAW
+1071	sdrf-examples/PXD009465/raw/urls.txt
+6768	sdrf-examples/PXD009909/PXD009909.sdrf.tsv
+2236259366	sdrf-examples/PXD009909/mzml/70JG_01.mzML
+2578073671	sdrf-examples/PXD009909/mzml/70JG_02.mzML
+2409629729	sdrf-examples/PXD009909/mzml/70JG_03.mzML
+2253905198	sdrf-examples/PXD009909/mzml/70JG_04.mzML
+2244994662	sdrf-examples/PXD009909/mzml/70JG_05.mzML
+2187060402	sdrf-examples/PXD009909/mzml/70JG_06.mzML
+2183061397	sdrf-examples/PXD009909/mzml/70JG_07.mzML
+2068437601	sdrf-examples/PXD009909/mzml/70JG_08.mzML
+1917591846	sdrf-examples/PXD009909/mzml/70JG_09.mzML
+2180587494	sdrf-examples/PXD009909/mzml/70JG_10.mzML
+2007822228	sdrf-examples/PXD009909/mzml/70JG_11.mzML
+1804453555	sdrf-examples/PXD009909/mzml/70JG_12.mzML
+2400134245	sdrf-examples/PXD009909/mzml/70JG_mouse-1.mzML
+83	sdrf-examples/PXD009909/mzml/urls.txt
+872577402	sdrf-examples/PXD009909/raw/70JG_01.raw
+1000152454	sdrf-examples/PXD009909/raw/70JG_02.raw
+963640472	sdrf-examples/PXD009909/raw/70JG_03.raw
+919721438	sdrf-examples/PXD009909/raw/70JG_04.raw
+912487900	sdrf-examples/PXD009909/raw/70JG_05.raw
+880305034	sdrf-examples/PXD009909/raw/70JG_06.raw
+862339838	sdrf-examples/PXD009909/raw/70JG_07.raw
+806439098	sdrf-examples/PXD009909/raw/70JG_08.raw
+752769490	sdrf-examples/PXD009909/raw/70JG_09.raw
+843037940	sdrf-examples/PXD009909/raw/70JG_10.raw
+782911684	sdrf-examples/PXD009909/raw/70JG_11.raw
+711983086	sdrf-examples/PXD009909/raw/70JG_12.raw
+924	sdrf-examples/PXD009909/raw/urls.txt
+1917968703	sdrf-examples/PXD011799/mzml/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr10_MS2.mzML
+1900901664	sdrf-examples/PXD011799/mzml/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr11_MS2.mzML
+1663434773	sdrf-examples/PXD011799/mzml/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr1_MS2.mzML
+1881511345	sdrf-examples/PXD011799/mzml/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr2_MS2.mzML
+1940027145	sdrf-examples/PXD011799/mzml/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr3_MS2.mzML
+1914529904	sdrf-examples/PXD011799/mzml/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr4_Ms2.mzML
+1904367371	sdrf-examples/PXD011799/mzml/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr5_MS2.mzML
+1933672240	sdrf-examples/PXD011799/mzml/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr6_MS2.mzML
+1907317861	sdrf-examples/PXD011799/mzml/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr7_MS2.mzML
+1948116084	sdrf-examples/PXD011799/mzml/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr9_MS2.mzML
+1248635398	sdrf-examples/PXD011799/mzml/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_TiO2_TMT_fr1.mzML
+284557561	sdrf-examples/PXD011799/mzml/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_TiO2_TMT_fr10.mzML
+1980372011	sdrf-examples/PXD011799/mzml/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_TiO2_TMT_fr11.mzML
+290194492	sdrf-examples/PXD011799/mzml/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_TiO2_TMT_fr8.mzML
+1738399199	sdrf-examples/PXD011799/mzml/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_TiO2_Fr12.mzML
+1172637240	sdrf-examples/PXD011799/mzml/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_TiO2_Fr2.mzML
+1386614123	sdrf-examples/PXD011799/mzml/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_TiO2_Fr7.mzML
+1361775812	sdrf-examples/PXD011799/mzml/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_TiO2_Fr9.mzML
+1524091538	sdrf-examples/PXD011799/mzml/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_global_Fr1.mzML
+1456333137	sdrf-examples/PXD011799/mzml/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_global_Fr10.mzML
+1500020569	sdrf-examples/PXD011799/mzml/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_global_Fr2.mzML
+1501493090	sdrf-examples/PXD011799/mzml/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_global_Fr7.mzML
+1485254510	sdrf-examples/PXD011799/mzml/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_global_Fr8.mzML
+1470770573	sdrf-examples/PXD011799/mzml/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_global_Fr9.mzML
+376	sdrf-examples/PXD011799/mzml/urls.txt
+758025622	sdrf-examples/PXD011799/raw/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr10_MS2.raw
+753132634	sdrf-examples/PXD011799/raw/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr11_MS2.raw
+654574936	sdrf-examples/PXD011799/raw/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr1_MS2.raw
+750959020	sdrf-examples/PXD011799/raw/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr2_MS2.raw
+763647988	sdrf-examples/PXD011799/raw/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr3_MS2.raw
+753145884	sdrf-examples/PXD011799/raw/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr4_Ms2.raw
+754457352	sdrf-examples/PXD011799/raw/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr5_MS2.raw
+758481296	sdrf-examples/PXD011799/raw/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr6_MS2.raw
+750092668	sdrf-examples/PXD011799/raw/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr7_MS2.raw
+757997152	sdrf-examples/PXD011799/raw/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_Global_TMT_fr9_MS2.raw
+597261156	sdrf-examples/PXD011799/raw/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_TiO2_TMT_fr1.raw
+723778138	sdrf-examples/PXD011799/raw/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_TiO2_TMT_fr11.raw
+645859392	sdrf-examples/PXD011799/raw/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_TiO2_TMT_fr8.raw
+714348692	sdrf-examples/PXD011799/raw/20170131_Lumos_RSLC4_Maurer_Hartl_UW_MFPL_TiO2_TMT_fr9.raw
+638426826	sdrf-examples/PXD011799/raw/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_TiO2_Fr12.raw
+483169736	sdrf-examples/PXD011799/raw/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_TiO2_Fr2.raw
+533134736	sdrf-examples/PXD011799/raw/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_TiO2_Fr7.raw
+516021240	sdrf-examples/PXD011799/raw/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_TiO2_Fr9.raw
+632790396	sdrf-examples/PXD011799/raw/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_global_Fr1.raw
+632639098	sdrf-examples/PXD011799/raw/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_global_Fr10.raw
+655016544	sdrf-examples/PXD011799/raw/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_global_Fr2.raw
+624128552	sdrf-examples/PXD011799/raw/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_global_Fr7.raw
+630787240	sdrf-examples/PXD011799/raw/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_global_Fr8.raw
+631931132	sdrf-examples/PXD011799/raw/20170424_Lumos_RSLC3_Maurer_Hartl_UW_MFPL_shotgun_TMT1_global_Fr9.raw
+3143	sdrf-examples/PXD011799/raw/urls.txt
+1286975988	sdrf-examples/PXD014145/mzml/MFA380.mzML
+1295131898	sdrf-examples/PXD014145/mzml/MFA382.mzML
+1345208190	sdrf-examples/PXD014145/mzml/MFA383.mzML
+1357827042	sdrf-examples/PXD014145/mzml/MFA384.mzML
+1350917252	sdrf-examples/PXD014145/mzml/MFA385.mzML
+1335447910	sdrf-examples/PXD014145/mzml/MFA386.mzML
+1358217627	sdrf-examples/PXD014145/mzml/MFA387.mzML
+1353787828	sdrf-examples/PXD014145/mzml/MFA388.mzML
+1346043038	sdrf-examples/PXD014145/mzml/MFA389.mzML
+1325745491	sdrf-examples/PXD014145/mzml/MFA390.mzML
+1373253535	sdrf-examples/PXD014145/mzml/MFA391.mzML
+0	sdrf-examples/PXD014145/mzml/urls.txt
+548913446	sdrf-examples/PXD014145/raw/MFA380.raw
+543028570	sdrf-examples/PXD014145/raw/MFA381.raw
+551980620	sdrf-examples/PXD014145/raw/MFA382.raw
+569447195	sdrf-examples/PXD014145/raw/MFA383.raw
+581228628	sdrf-examples/PXD014145/raw/MFA384.raw
+581463808	sdrf-examples/PXD014145/raw/MFA385.raw
+579883683	sdrf-examples/PXD014145/raw/MFA386.raw
+594536448	sdrf-examples/PXD014145/raw/MFA387.raw
+586585656	sdrf-examples/PXD014145/raw/MFA388.raw
+577688652	sdrf-examples/PXD014145/raw/MFA389.raw
+568263151	sdrf-examples/PXD014145/raw/MFA390.raw
+580702495	sdrf-examples/PXD014145/raw/MFA391.raw
+912	sdrf-examples/PXD014145/raw/urls.txt
+1330642930	sdrf-examples/PXD020187/mzml/D1_Nat_1.mzML
+1334714053	sdrf-examples/PXD020187/mzml/D3_Nat_3.mzML
+1402352209	sdrf-examples/PXD020187/mzml/D4_Nat_4.mzML
+1350724887	sdrf-examples/PXD020187/mzml/D5_Nat_5.mzML
+1332925915	sdrf-examples/PXD020187/mzml/E1_Dec_1.mzML
+1394378176	sdrf-examples/PXD020187/mzml/E2_Dec_2.mzML
+1425251277	sdrf-examples/PXD020187/mzml/E3_Dec_3.mzML
+1344664307	sdrf-examples/PXD020187/mzml/E4_Dec_4.mzML
+1432675927	sdrf-examples/PXD020187/mzml/E5_Dec_5.mzML
+0	sdrf-examples/PXD020187/mzml/urls.txt
+609753404	sdrf-examples/PXD020187/raw/D1_Nat_1.raw
+606064638	sdrf-examples/PXD020187/raw/D2_Nat_2.raw
+610470826	sdrf-examples/PXD020187/raw/D3_Nat_3.raw
+638168846	sdrf-examples/PXD020187/raw/D4_Nat_4.raw
+615688298	sdrf-examples/PXD020187/raw/D5_Nat_5.raw
+603902392	sdrf-examples/PXD020187/raw/E1_Dec_1.raw
+636278552	sdrf-examples/PXD020187/raw/E2_Dec_2.raw
+645525434	sdrf-examples/PXD020187/raw/E3_Dec_3.raw
+612440406	sdrf-examples/PXD020187/raw/E4_Dec_4.raw
+649252222	sdrf-examples/PXD020187/raw/E5_Dec_5.raw
+780	sdrf-examples/PXD020187/raw/urls.txt
+# all 583 deleted

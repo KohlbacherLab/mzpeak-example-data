@@ -7,7 +7,7 @@ imaging: false
 order: 1
 ---
 
-Non-imaging LC-/GC-MS instrument-vendor examples (Thermo, Bruker, SCIEX, Agilent, Shimadzu, Waters) — each run's vendor raw (or its published mzML) converted to mzPeak.
+MS example data from a wide range of instruments and applications
 
 <b>Provenance.</b> Openly published runs from <b>PRIDE</b>, <b>MetaboLights</b>, <b>MassIVE</b> and <b>Zenodo</b> spanning 6 vendors and the major analyzer classes — Orbitrap, Q-TOF / UHR-QTOF, FT-ICR, pure ion trap, triple-quad (SRM/MRM), QqLIT, TIMS &amp; DTIMS ion mobility, DIA, and GC electron-ionization. Each dataset below names its accession and source publication.
 
