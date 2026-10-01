@@ -8,6 +8,8 @@ files:
   bytes: 604198300
   unpack: zip
 convert:
-  input: FM_1-1_01_20254.d   # start from vendor RAW; Bruker .d (BAF) via msconvert (box)
-  flags: --via-msconvert
+  # Native Bruker BAF lane: the box strips lane flags and tries native first, and it read this .d.
+  # Re-pinned 2026-10-01 (D17) to the archive's recorded options: none, vendor side-files embedded.
+  input: FM_1-1_01_20254.d
+  flags: ''
 raw_bytes: 799394067

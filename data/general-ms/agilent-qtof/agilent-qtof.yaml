@@ -8,6 +8,8 @@ files:
   bytes: 210936045
   unpack: zip
 convert:
-  input: 240319-LL-LeeMaire_c18-isoflavone-pos-S25.d   # start from vendor RAW; Agilent .d via msconvert (box)
-  flags: --via-msconvert --tof-grid auto --zstd-level 12   # compactify the integer flight-time grid msconvert discards (f64 m/z -> tof_index + {c0,c1})
+  # Native MassHunter lane: the box strips lane flags and tries native first, and it read this .d.
+  # Re-pinned 2026-10-01 (D17) to the archive's recorded options; `--via-msconvert --tof-grid auto` never ran.
+  input: 240319-LL-LeeMaire_c18-isoflavone-pos-S25.d
+  flags: --zstd-level 12
 raw_bytes: 253307417

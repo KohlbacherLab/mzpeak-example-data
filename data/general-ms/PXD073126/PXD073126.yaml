@@ -9,7 +9,9 @@ files:
   bytes: 1201956356
 
 convert:
+  # Native Waters MassLynx lane: the box strips lane flags and tries native first, and it read this .raw.
+  # Re-pinned 2026-10-01 (D17) to the archive's recorded options; `--via-msconvert --tof-grid auto` never ran.
   input: auto
-  flags: --via-msconvert --tof-grid auto --zstd-level 12
+  flags: --zstd-level 12
 raw_bytes: 2021774121
 unit: "250501_ZMM_KMI_sFtsk_2.raw"
