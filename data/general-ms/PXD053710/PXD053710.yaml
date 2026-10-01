@@ -10,6 +10,6 @@ files:
 
 convert:
   input: auto
-  flags: --via-msconvert --tof-grid auto --zstd-level 12
+  flags: --zstd-level 12   # native SCIEX (Clearcore2): the 0.17.0-rc.2 box build converted this run natively (the earlier msconvert fallbacks were a crash on empty spectra, fixed in 0.17.0); the archive records exactly these options (D17: the descriptor states the lane the box builds)
 raw_bytes: 688746064
 unit: "230120-Exposome_A10-526-C_EX_1ul_zSWATH_37m_r01.wiff"
