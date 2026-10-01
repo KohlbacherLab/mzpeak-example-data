@@ -11,4 +11,12 @@ files:
   path: HR2MSImouseurinarybladderS096-results.csv
 - url: https://ftp.pride.ebi.ac.uk/pride/data/archive/2014/11/PXD001283/HR2MSImouseurinarybladderS096.ibd
   path: HR2MSImouseurinarybladderS096.ibd
+convert:
+  # D3 (imaging plan 2026-10-01): pixel size 10 µm. The imzML states none (the archive's
+  # metadata.imaging.provenance: "pixel_size: none stated"); the deposit does, in
+  # HR2MSImouseurinarybladderS096-results.csv (listed in `files`), line 5, "Pixel size: 10 micrometer".
+  # `--pixel-size` fills a size only when the source settles none. It needs an mzpeak-convert that
+  # knows the flag (planned for 0.17.0; rc.2 does not): a corpus pass before that release reports
+  # CONV-FAIL on this unit, so merge this commit with or after it.
+  flags: --pixel-size 10
 unit: "HR2MSImouseurinarybladderS096.imzML"

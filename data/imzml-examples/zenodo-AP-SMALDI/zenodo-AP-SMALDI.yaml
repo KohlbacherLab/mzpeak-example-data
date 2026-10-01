@@ -6,4 +6,13 @@ files:
 - url: https://zenodo.org/api/records/10084132/files/imzML_AP_SMALDI.zip/content
   path: imzML_AP_SMALDI.zip
   unpack: zip
+convert:
+  # D3 (imaging plan 2026-10-01): pixel size 10 µm. The imzML states none (the archive's
+  # metadata.imaging.provenance: "pixel_size: none stated"); the deposit does, in
+  # imzML_AP_SMALDI/HR2MSImouseurinarybladderS096-results.csv (unpacked from the zip, byte-identical
+  # to the PRIDE PXD001283 copy), line 5, "Pixel size: 10 micrometer". `--pixel-size` fills a size
+  # only when the source settles none. It needs an mzpeak-convert that knows the flag (planned for
+  # 0.17.0; rc.2 does not): a corpus pass before that release reports CONV-FAIL on this unit, so
+  # merge this commit with or after it.
+  flags: --pixel-size 10
 unit: "imzML_AP_SMALDI/HR2MSImouseurinarybladderS096.imzML"
