@@ -12,5 +12,8 @@ files:
 convert:
   input: auto
   # native SCIEX reader (box vendor glue): true flight-time grid from vendor calibration, lossless.
+  # --no-vendor: what the archive records (the box's former default for a flag-less recipe), declared
+  # 2026-10-01 so a rebuild reproduces it. Drop it to embed the vendor side-files at the next rebuild.
+  flags: --no-vendor
 raw_bytes: 77010415
 unit: "20240826_RNAseB_Reduced_50ngul_1ul_MRM_03.wiff"

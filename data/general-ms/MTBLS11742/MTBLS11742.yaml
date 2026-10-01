@@ -6,5 +6,10 @@ files:
 - url: https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS11742/FILES/RAW_FILES/20201031%20ser3C13%20B12/blank1.D.zip
   path: blank1.D.zip
   bytes: 1462406
+convert:
+  # Native MassHunter lane.
+  # --no-vendor: what the archive records (the box's former default for a flag-less recipe), declared
+  # 2026-10-01 so a rebuild reproduces it. Drop it to embed the vendor side-files at the next rebuild.
+  flags: --no-vendor
 raw_bytes: 4515339
 unit: "blank1.D"

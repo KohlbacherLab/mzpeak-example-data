@@ -16,7 +16,9 @@ convert:
   # (tools/compare_lcd_native_mzml.py: 13,200/13,200 spectra, all 216,742 centroid intensities).
   # The mzML stays in `files` as that oracle, not as the conversion input.
   input: Blind_P1_pos_012.lcd
-  flags: ''
+  # --no-vendor: what the archive records (the box's former default for a flag-less recipe), declared
+  # 2026-10-01 so a rebuild reproduces it. Drop it to embed the vendor side-files at the next rebuild.
+  flags: --no-vendor
 raw_bytes: 55492608
 # mzml_bytes: size of the Blind_P1_pos_012.mzML published beside the raw (recorded 2026-09-14; not the conversion input, so no longer listed)
 mzml_bytes: 37906944

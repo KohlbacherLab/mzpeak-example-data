@@ -11,5 +11,11 @@ files:
   path: IPX0002633002_D-239.wiff
 - url: http://download.iprox.org/IPX0002633000/IPX0002633002/D-239.wiff.scan
   path: IPX0002633002_D-239.wiff.scan
+convert:
+  # msconvert lane by design: the native SCIEX reader refuses MRM dwell runs (transition chromatograms,
+  # no spectra) and the box falls back with `--via-msconvert --tof-grid auto`; --no-vendor as the archive
+  # records (the box's former default for a flag-less recipe). Pinned 2026-10-01 (D17) to exactly what
+  # the archive records (rc.2 rebuilt it the same way on 2026-10-01).
+  flags: --no-vendor --via-msconvert --tof-grid auto
 raw_bytes: 466640
 unit: "IPX0002633001_D-239.wiff"

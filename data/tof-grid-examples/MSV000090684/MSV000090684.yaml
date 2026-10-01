@@ -11,5 +11,8 @@ convert:
   input: auto
   # native SCIEX reader (box vendor glue): reads the true flight-time grid from the vendor
   # calibration LOSSLESSLY (strategy B) — no msconvert, no bounded-lossy --tof-grid reconstruction.
+  # --no-vendor: what the archive records (the box's former default for a flag-less recipe), declared
+  # 2026-10-01 so a rebuild reproduces it. Drop it to embed the vendor side-files at the next rebuild.
+  flags: --no-vendor
 raw_bytes: 1126643700
 unit: "9611_NSMF_CBF_BR1_BioID_20180119_TOF6600_AS13_SWATH.wiff"

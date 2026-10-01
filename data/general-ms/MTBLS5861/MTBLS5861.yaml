@@ -17,5 +17,7 @@ convert:
   # this run; it is verified by internal consistency (every centroid on a profile maximum) and by
   # the validator.
   input: HEK_PosOAD1.lcd
-  flags: ''
+  # --no-vendor: what the archive records (the box's former default for a flag-less recipe), declared
+  # 2026-10-01 so a rebuild reproduces it. Drop it to embed the vendor side-files at the next rebuild.
+  flags: --no-vendor
 raw_bytes: 63188992
