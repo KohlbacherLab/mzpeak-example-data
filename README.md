@@ -115,6 +115,24 @@ bash    scripts/build-corpus-site.sh  # _catalog.md + bucket -> index.html + per
 Public read is served by the bucket's root GetObject policy; `cors.json` allows Range
 requests from the site origin.
 
+### FAIR landing pages
+
+`make-s3-index.py` also writes one landing page per listed dataset
+(`datasets/<id>.html` with embedded schema.org/Bioschemas JSON-LD and FAIR Signposting, plus
+`<id>.jsonld` and `<id>.linkset.json`), a DCAT `catalog.jsonld`, `sitemap.xml` and `robots.txt`;
+`push-index-stackit.sh` uploads them with their media types (build-corpus-site.sh does not).
+The facts come from three committed caches in `fair/`, refreshed read-only by:
+
+```sh
+python3 scripts/fair-refresh.py sources                        # licences, creators, DOIs from the source records
+python3 scripts/fair-refresh.py index     out/v09-listing.json # mzpeak_index.json of the PUBLISHED .mzpeak files
+python3 scripts/fair-refresh.py checksums out/v09-listing.json # SHA-256 of local copies whose bytes match the ETag
+python3 scripts/test_fair_lib.py
+```
+
+A licence is stated only where the source record states one; a checksum only for the exact
+published bytes (ETag). See `docs/HANDOFF-fair-landing-pages.md`.
+
 ## Relationship to other repos
 
 | Repo | Role |

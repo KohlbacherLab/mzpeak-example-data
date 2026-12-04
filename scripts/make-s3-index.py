@@ -5,6 +5,8 @@ Reads `aws s3api list-objects-v2 ... --output json` on stdin and writes, into th
     <outdir>/index.html        landing page (cards per example type + seamless nav)
     <outdir>/<slug>.html       one subpage per example subset (imaging / general-ms / sdrf / pwiz)
     <outdir>/README.md         flat markdown manifest (absolute public URLs)
+    <outdir>/datasets/<id>.*   one FAIR landing page per listed dataset (HTML + JSON-LD + linkset; fair_lib.py),
+                               plus catalog.jsonld (DCAT), sitemap.xml, robots.txt and the local report fair-gaps.tsv
 
 Usage:  ... | make-s3-index.py <outdir>
 Needs PyYAML: corpus_lib.py reads the dataset descriptors, so each card lists only the unit the dataset
@@ -16,6 +18,7 @@ from collections import defaultdict, OrderedDict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus_lib as C
+import fair_lib as F
 
 
 def md_text(s):
@@ -317,6 +320,7 @@ data = json.load(sys.stdin)
 # general-ms, anything new — is DISCARDED: no card, no subpage, not in the totals. This stops stray S3
 # prefixes from silently becoming "nonsense tiles".
 VALID_TILES = {k.split("/")[0] for k in (o["Key"] for o in data.get("Contents", [])) if k.endswith("/_catalog.md")}
+OBJ = {o["Key"]: o for o in data.get("Contents", [])}    # full listing rows (ETag, LastModified) for the landing pages
 objs = []
 for o in data.get("Contents", []):
     k = o["Key"]
@@ -510,6 +514,7 @@ summary .dsname{display:flex;flex-direction:column;gap:.15rem;min-width:0}
 summary .ds{font-weight:600;word-break:break-all;color:var(--heading)}
 summary .dsdesc{color:var(--mut);font-size:12px;font-weight:400;line-height:1.45;max-width:80ch}
 summary .dsdesc i{color:#9a6a14}
+summary .dslink{font-size:12px;font-weight:500}
 summary .meta{color:var(--mut);font-size:12.5px;text-align:right;padding-top:.15rem;flex:0 0 auto;max-width:46ch}
 summary .meta .sizes{font-family:var(--font-mono);font-size:11px;font-variant-numeric:tabular-nums;color:var(--sec)}
 .toprow{display:flex;gap:1rem;align-items:flex-start;margin:.4rem 0 1.4rem}
@@ -600,11 +605,11 @@ def render_footer(standalone=False):
     ) % (MZPEAK_SITE, MARK, MZPEAK_SITE, WHITEPAPER, GITHUB, VIEW, MZPEAK_SITE)
 
 
-def page(title, active_slug, body, standalone=False):
+def page(title, active_slug, body, standalone=False, head=""):
     """body is full-bleed content (its own hero/subhero + a <main class="wrap"> block)."""
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<link rel="icon" type="image/png" href="{MARK}">'
+            f'<link rel="icon" type="image/png" href="{MARK}">{head}'
             f'<title>{html.escape(title)}</title><style>{CSS}</style></head><body>'
             f'{nav(active_slug, standalone)}{body}{render_footer(standalone)}</body></html>')
 
@@ -629,6 +634,8 @@ def render_files(groups, imaging):
         ds = g.split("/", 1)[1] if "/" in g else g
         desc = DATASETS.get(ds, "")
         deschtml = f'<span class="dsdesc">{desc}</span>' if desc else ""
+        if g in LANDING:                   # the dataset's FAIR landing page: citation, terms, checksums, provenance
+            deschtml += f'<a class="dslink" href="{LANDING[g]}">Data set page: citation, terms of use, checksums</a>'
         hsz = head_sizes(g, files, imaging)
         sizes_html = f'<br><span class="sizes">{html.escape(hsz)}</span>' if hsz else ""
         rows.append(f'<details><summary><span class="dsname"><span class="ds">{html.escape(ds)}</span>{deschtml}</span>'
@@ -663,12 +670,40 @@ landing = (
     f'<section class="grid" style="grid-template-columns:repeat({len(cards)},minmax(0,1fr))">{"".join(cards)}</section>'
     '<div class="legend">Each <code>.mzpeak</code> streams into the browser-based '
     f'<a class="viewer view" target="_blank" rel="noopener" href="{VIEW}">▶ View</a> = mzPeak Viewer '
-    'over HTTP range (no download) — any file, LC-/GC-MS and imaging (MSI) alike.</div></main>')
+    'over HTTP range (no download) — any file, LC-/GC-MS and imaging (MSI) alike. Every dataset also has its own '
+    'page with citation, terms of use, checksums and provenance; the whole release is described in '
+    '<a href="catalog.jsonld">catalog.jsonld</a> (DCAT).</div></main>')
 
 outdir = sys.argv[1] if len(sys.argv) > 1 else "."
 os.makedirs(outdir, exist_ok=True)
+
+# ---- FAIR landing pages (fair_lib.py) ----------------------------------------
+# One page per FEATURED dataset (not the unlisted pwiz corpus), under datasets/<descriptor id>.html: a plain object
+# key outside the tile prefixes, so `sync-s3.sh --prune` never touches it and no CDN rewrite is needed. Written
+# before the tile pages so their cards can link to it. Facts come from the descriptors, this listing and fair/.
+RELEASE = C.DEFAULT_BUCKET
+LANDING, _fair = {}, []
+for p in listed:
+    m = meta_for(p)
+    for g, files in sorted(subsets[p].items()):
+        if "/" not in g:
+            continue
+        ds = g.split("/", 1)[1]
+        d = DESCRIPTORS.get(g) or {}
+        _fair.append(dict(id=ds, group=g, category=(m["slug"], m["title"]), title_html=d.get("title") or ds,
+                          desc_html=DATASETS.get(ds) or d.get("description") or "", descriptor=d,
+                          files=[(rel, OBJ[key]) for rel, key, _ in files]))
+_ids = [x["id"] for x in _fair]
+if len(_ids) != len(set(_ids)):
+    sys.exit("ERROR: two datasets share a descriptor id; landing pages are keyed by it: "
+             + ", ".join(sorted({i for i in _ids if _ids.count(i) > 1})))
+_pages, _gaps = F.write_site(outdir, _fair, RELEASE,
+                             other_pages=["index.html"] + [f'{meta_for(p)["slug"]}.html' for p in listed])
+LANDING = {x["group"]: _pages[x["id"]] for x in _fair}
+
 with open(os.path.join(outdir, "index.html"), "w") as f:
-    f.write(page("mzPeak example data — s3://v09", None, landing))
+    f.write(page("mzPeak example data — s3://v09", None, landing,
+                 head='<link rel="describedby" type="application/ld+json" href="catalog.jsonld">'))
 
 # ---- subpages ---------------------------------------------------------------
 def write_download_script(prefix, slug, title):
@@ -757,6 +792,8 @@ for p in listed:
         md += [f"### `{g}`", ""]
         if DATASETS.get(ds):
             md += [md_text(DATASETS[ds]), ""]
+        if g in LANDING:
+            md += [f"Data set page: <{F.SITE}/{RELEASE}/{LANDING[g]}>", ""]
         md += ["| file | size | download | viewer |", "|---|--:|---|---|"]
         for rel, key, s in files:
             view = ""
@@ -784,3 +821,8 @@ with open(os.path.join(outdir, "ratios.tsv"), "w") as f:
 
 print(f"site generated in {outdir}: index.html + {len(order)} subpages + README.md + ratios.tsv "
       f"({total_n} objects, {hs(total_b)}); subsets: {', '.join(meta_for(p)['slug'] for p in order)}")
+_lic = sorted({d for w, d, _, _ in _gaps if w == "licence"})
+_sum = sorted({k for w, _, k, _ in _gaps if w == "checksum"})
+print(f"landing pages: {len(_pages)} in {outdir}/datasets + catalog.jsonld, sitemap.xml, robots.txt; "
+      f"{len(_sum)} file(s) without a recorded SHA-256, {len(_lic)} dataset(s) with a licence the source does not "
+      f"state (fair-gaps.tsv)")

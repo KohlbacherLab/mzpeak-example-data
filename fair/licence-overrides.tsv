@@ -1,0 +1,4 @@
+# Licences verified by a person on the source record itself, applied by scripts/fair-refresh.py sources.
+# Add a row only after reading the record's own licence statement; licence_url must be one of fair_lib.LICENCE_NAMES.
+source	licence_url	evidence	checked
+github:bigbio/proteomics-sample-metadata	https://spdx.org/licenses/GPL-2.0-or-later.html	README 'Copyright notice': GNU General Public License, version 2 or (at your option) any later version	2026-12-04
